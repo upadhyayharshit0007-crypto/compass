@@ -1,0 +1,14 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "scores",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "testKey", "order": "ASCENDING" },
+        { "fieldPath": "cls", "order": "ASCENDING" },
+        { "fieldPath": "pct", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

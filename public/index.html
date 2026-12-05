@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compass: UP Board Class 10 repeated questions</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap">
+<style>
+:root{--bg:#F5F3EF;--surface:#FFFFFF;--ink:#2A1216;--mute:#6B5A5E;--line:#E4DCD6;--gold:#8A6A2F;--gold2:#D4B676;--cell:#EFE8E2;--hot:#C0213A;--mid:#A85F08;--low:#17744A;--navy:#3A0A16;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A0C10;--surface:#26141A;--ink:#F1EEE3;--mute:#C9B4B4;--line:#4A2C33;--gold:#E3C98B;--cell:#35202A;--hot:#FF6B80;--mid:#F2A94E;--low:#5FD39B}}
+:root[data-theme="dark"]{--bg:#1A0C10;--surface:#26141A;--ink:#F1EEE3;--mute:#C9B4B4;--line:#4A2C33;--gold:#E3C98B;--cell:#35202A;--hot:#FF6B80;--mid:#F2A94E;--low:#5FD39B}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Hind",system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#F5F0DF;background:radial-gradient(ellipse at 70% 30%,#7A1F33 0%,transparent 55%),linear-gradient(165deg,#2A0710,#5B1226 60%,#3D0B1A);padding:28px 16px 0}
+.hero-in{max-width:880px;margin:0 auto;display:grid;gap:8px;grid-template-columns:1fr;position:relative;z-index:2}
+@media(min-width:760px){.hero-in{grid-template-columns:1.05fr 1fr;align-items:center;gap:24px}}
+.brand{font-weight:700;color:#D4B676;font-size:15px;letter-spacing:.02em}
+h1{font:800 clamp(30px,7vw,48px)/1.1 "Playfair Display",Georgia,serif;margin:6px 0 10px;color:#FBF4E2}
+.lead{margin:0 0 14px;color:#E4D3D2;max-width:44ch}
+.quote{min-height:92px;border-left:3px solid #D4B676;padding:4px 0 4px 14px;margin:0 0 16px}
+.quote p{margin:0}.qh{font-size:19px;font-weight:600;color:#F6ECD2}.qe{font-size:14px;color:#D3BFBE;margin-top:2px}
+.quote.swap{animation:fade .7s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cta{display:inline-block;background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#241A00;font-weight:700;border:0;border-radius:999px;padding:11px 24px;text-decoration:none}
+.stats{display:flex;gap:18px;margin:18px 0 0;font-size:14px;color:#E4D3D2}
+.stats b{display:block;font:700 22px "Playfair Display",Georgia,serif;color:#E3C98B}
+.scene{width:100%;max-width:460px;margin:0 auto;display:block}
+.glow{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.shine{animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,60%{transform:translateX(-40px)}100%{transform:translateX(60px)}}
+.hand{transform-origin:0 0;animation:give 5s ease-in-out infinite}
+@keyframes give{0%,100%{transform:rotate(0)}50%{transform:rotate(-6deg)}}
+.cf{position:absolute;top:-12px;width:7px;height:11px;border-radius:2px;opacity:0;animation:fall linear infinite}
+@keyframes fall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.9}100%{opacity:0;transform:translateY(420px) rotate(540deg)}}
+.tw{position:absolute;width:3px;height:3px;border-radius:50%;background:#F6ECD2;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.glow,.shine,.hand,.cf,.tw,.quote.swap{animation:none}.cf{display:none}html{scroll-behavior:auto}}
+
+.hid{display:none!important}
+.auth{min-height:100vh;display:grid;place-items:center;padding:24px 16px;color:#F5F0DF;background:radial-gradient(ellipse at 20% 10%,#7A1F33,transparent 55%),linear-gradient(165deg,#2A0710,#5B1226 60%,#3D0B1A)}
+.card{width:100%;max-width:420px;background:rgba(255,255,255,.07);border:1.5px solid rgba(212,182,118,.45);border-radius:20px;padding:26px 22px;animation:rise .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+.card h2{font:800 26px "Playfair Display",Georgia,serif;margin:6px 0 4px;color:#FBF4E2}
+.card .s{margin:0 0 16px;color:#E4D3D2;font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:12px;padding:12px;font-weight:700;margin:0 0 10px;background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#241A00;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.w{background:#fff;color:#1d1d1f}.btn.o{background:none;color:#E3C98B;border:1.5px solid rgba(212,182,118,.5)}
+.or{text-align:center;font-size:13px;color:#C9B4B4;margin:6px 0 12px}
+.fld{display:block;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;margin:0 0 10px}
+.fld::placeholder{color:#C9B4B4}.fld:focus{outline:none;border-color:#E3C98B;box-shadow:0 0 0 3px rgba(227,201,139,.25)}
+select.fld option{color:#111}
+.lab{font-size:13px;color:#E4D3D2;margin:4px 0;display:block}
+.sc{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sc button{border:1.5px solid rgba(255,255,255,.3);background:none;color:#E9E5D2;border-radius:999px;padding:5px 13px;font-size:14px;font-weight:600;transition:all .2s}
+.sc button[aria-pressed="true"]{background:#E3C98B;color:#241A00;border-color:#E3C98B;transform:scale(1.06)}
+.msg{font-size:13px;min-height:18px;margin:-4px 0 8px;color:#FF9AAA}.msg.ok{color:#7BE3B0}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:var(--navy);color:#F5F0DF}
+.top b{font-family:"Playfair Display",Georgia,serif;color:#E3C98B}
+.top button{background:none;border:1.5px solid rgba(212,182,118,.5);color:#E3C98B;border-radius:999px;padding:4px 14px;font-weight:600}
+.cats{padding-top:26px}.cats h2,.pg h2{font:800 26px "Playfair Display",Georgia,serif;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.tile{position:relative;overflow:hidden;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:16px;padding:16px 14px;min-height:130px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.tile:hover{transform:translateY(-5px);border-color:var(--gold2);box-shadow:0 16px 30px -18px var(--gold)}
+.tile i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;font-style:normal;font-size:22px;background:linear-gradient(145deg,#6B1A2F,#3A0A16);margin-bottom:10px;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
+.tile b{display:block}.tile span{font-size:13px;color:var(--mute)}
+.tile.pay::after{content:"₹10";position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#241A00;font-weight:700;font-size:12px;border-radius:999px;padding:1px 9px}
+.pg{max-width:760px;margin:0 auto;padding:20px 16px 56px}.pg .s{color:var(--mute);margin:0 0 16px}
+.item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.item .th{flex:none;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#6B1A2F,#3A0A16);font-size:22px}
+.item b{display:block;line-height:1.3}.item small{color:var(--mute)}
+.go{margin-left:auto;flex:none}.soon{font-size:13px;color:var(--mute);font-weight:600}
+.pbtn{border:0;border-radius:999px;padding:8px 18px;font-weight:700;background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#241A00;text-decoration:none;display:inline-block}
+.mq{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}.mq>p{margin:0 0 10px;font-weight:600}
+.op{display:block;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 6px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.op:hover{border-color:var(--gold2);transform:translateX(3px)}.op input{margin-right:8px}
+.op.sel{border-color:var(--gold2);background:var(--cell)}.op.right{border-color:var(--low);background:rgba(23,116,74,.16)}.op.wrong{border-color:var(--hot);background:rgba(192,33,58,.14)}
+.sol{margin-top:10px;font-size:14px;color:var(--mute);border-left:4px solid var(--gold2);padding-left:10px}
+.up{display:block;border:2px dashed var(--gold2);border-radius:12px;padding:14px;text-align:center;cursor:pointer}.up img{max-width:100%;max-height:220px;border-radius:8px;margin-top:8px}
+.lab2{display:block;margin:10px 0}
+.score{text-align:center;padding:22px;border-radius:18px;background:linear-gradient(160deg,#3A0A16,#3D0B1A);color:#F5F0DF;margin:16px 0;animation:rise .6s}
+.score b{font:800 54px "Playfair Display",Georgia,serif;color:#E3C98B;display:block;line-height:1.1}
+.lb{width:100%;border-collapse:collapse}.lb td{padding:9px 8px;border-bottom:1px solid var(--line)}.lb tr.me{background:var(--cell);font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(20,5,9,.72);display:grid;place-items:center;z-index:50;padding:16px}
+.modal{background:var(--surface);color:var(--ink);border-radius:18px;padding:22px;max-width:360px;width:100%;animation:rise .4s}
+.mh{font:800 22px "Playfair Display",Georgia,serif;margin:0 0 6px}
+
+/* app */
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 56px}
+.chips,.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#E3C98B;border-color:var(--navy)}
+.chip[disabled]{opacity:.55;cursor:not-allowed}
+.tab{flex:1 1 0;min-width:96px;border:0;border-bottom:4px solid var(--line);background:none;padding:10px 4px;font-weight:700;font-size:17px;color:var(--mute);transition:color .2s,border-color .2s}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold2)}
+.note{background:var(--surface);border:1.5px solid var(--line);border-left:6px solid var(--gold2);border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 14px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 10px;font-size:14px;color:var(--mute)}
+.bar label{display:inline-flex;gap:6px;align-items:center}
+select{font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:4px 8px}
+.grp{font:700 20px "Playfair Display",Georgia,serif;margin:28px 0 10px;color:var(--gold)}.grp::after{content:"";display:block;height:2px;margin-top:6px;background:linear-gradient(90deg,var(--gold2),transparent);transform:scaleX(0);transform-origin:left;transition:transform .9s ease .2s}.grp.in::after{transform:scaleX(1)}
+.ch{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;margin:0 0 10px;transition:border-color .2s,box-shadow .2s;overflow:hidden}.rv{opacity:0;transform:translateY(22px)}.rv.in{opacity:1;transform:none;transition:opacity .55s ease var(--d,0ms),transform .55s cubic-bezier(.2,.8,.2,1) var(--d,0ms),border-color .2s,box-shadow .2s}.ch:hover{border-color:var(--gold2);box-shadow:0 10px 26px -16px var(--gold)}
+.ch.open{border-color:var(--gold2);box-shadow:0 12px 30px -14px var(--gold)}
+.hd{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;text-align:left;background:none;border:0;padding:14px}
+.no{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6B1A2F,#3A0A16);color:#E3C98B;border:2px solid var(--gold2);font:700 16px "Playfair Display",Georgia,serif;transition:transform .3s}.hd:hover .no,.ch.open .no{transform:rotate(-8deg) scale(1.1)}.mid{display:flex;flex-direction:column;gap:6px;min-width:0}.nm{font-weight:600;line-height:1.3}.heat{height:6px;border-radius:3px;background:var(--cell);overflow:hidden}.heat i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#EBD9A8,#B8924A)}.rv.in .heat i{width:var(--w);transition:width 1s cubic-bezier(.2,.8,.2,1) calc(var(--d,0ms) + .25s)}.rt{display:flex;align-items:center;gap:8px}.cnt{font-size:13px;font-weight:700;color:var(--mute)}.chev{width:9px;height:9px;border:solid var(--gold);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .35s;margin:0 2px 3px 2px}.ch.open .chev{transform:rotate(225deg) translate(-2px,-2px)}.tag.High{animation:ping 2s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(192,33,58,.45)}70%,100%{box-shadow:0 0 0 8px rgba(192,33,58,0)}}
+.strip{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.cell{height:22px;border-radius:4px;background:var(--cell);font-size:10px;line-height:22px;text-align:center;color:var(--mute)}
+.cell.on{background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#241A00;font-weight:700}
+.ch.open .cell.on{animation:pop .45s both;animation-delay:calc(var(--i)*50ms)}
+@keyframes pop{from{transform:scale(.4);opacity:.3}to{transform:none;opacity:1}}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;border:1.5px solid currentColor;white-space:nowrap}
+.High{color:var(--hot)}.Medium{color:var(--mid)}.Low{color:var(--low)}.Pending{color:var(--mute)}
+.bw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}.ch.open .bw{grid-template-rows:1fr}.bd{overflow:hidden;min-height:0}.bi{border-top:1.5px solid var(--line);padding:14px}.prog{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 12px}.pb{flex:1;height:8px;border-radius:4px;background:var(--cell);overflow:hidden}.pb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#3FBF88,#17744A);transition:width .5s ease}
+.q{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px;margin:0 0 8px;border-radius:12px;background:var(--cell);border:1.5px solid transparent;opacity:0;transform:translateX(-18px);transition:opacity .2s,transform .2s,border-color .2s,background .2s}.ch.open .q{opacity:1;transform:none;transition:opacity .5s ease calc(.2s + var(--i)*80ms),transform .5s cubic-bezier(.2,.8,.2,1) calc(.2s + var(--i)*80ms),border-color .2s,background .2s}.q:hover{border-color:var(--gold2)}.qn{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#241A00;font-weight:700;font-size:13px}.qt{margin:0;font-weight:600;line-height:1.4}.q.done .qt{text-decoration:line-through;color:var(--mute)}.ys{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.yc,.rp{font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px}.yc{border:1.5px solid var(--line);color:var(--mute);background:var(--surface)}.rp{background:var(--navy);color:#E3C98B}.ck{position:relative;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--surface);transition:background .25s,border-color .25s,transform .25s}.ck:hover{border-color:var(--low)}.ck::after{content:"";position:absolute;left:9px;top:3px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.ck[aria-pressed="true"]{background:var(--low);border-color:var(--low);transform:scale(1.1)}.ck[aria-pressed="true"]::after{transform:rotate(45deg) scale(1)}
+.empty{margin:0;color:var(--mute);font-size:14px}.sk i{display:block;height:14px;border-radius:7px;margin:0 0 10px;background:linear-gradient(90deg,var(--cell) 25%,var(--line) 50%,var(--cell) 75%);background-size:200% 100%;animation:sh 1.6s linear infinite}.sk i:nth-child(2){width:80%}.sk i:nth-child(3){width:55%}@keyframes sh{to{background-position:-200% 0}}
+footer{margin-top:32px;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.rv,.ch .q{opacity:1;transform:none;transition:none}.heat i{width:var(--w);transition:none}.sk i,.tag.High{animation:none}.bw{transition:none}.grp::after{transform:none}}
+
+.crest{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid #D4B676;color:#E3C98B;font:700 12px "Playfair Display",Georgia,serif;letter-spacing:.04em;box-shadow:inset 0 0 0 3px rgba(212,182,118,.2);margin-right:8px;vertical-align:middle}
+.top b{display:inline-flex;align-items:center}
+h1{background:linear-gradient(180deg,#FBF4E2,#E3C98B);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.005em}
+.orn{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+.orn i{width:9px;height:9px;background:var(--gold2);transform:rotate(45deg);box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--gold2)}
+.cats h2{text-align:center;letter-spacing:.01em}
+.card{backdrop-filter:blur(10px);box-shadow:inset 0 0 0 5px rgba(255,255,255,.03),inset 0 0 0 6px rgba(212,182,118,.28),0 30px 60px -30px rgba(0,0,0,.7)}
+.tile{box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--line)}
+.tile:hover{box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--gold2),0 18px 32px -20px var(--gold)}
+.btn,.pbtn,.cta{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 18px -10px rgba(168,130,64,.9)}
+.btn.w,.btn.o{box-shadow:none}
+.tile i,.item .th,.no{box-shadow:inset 0 0 0 2px rgba(212,182,118,.35)}
+.score{box-shadow:inset 0 0 0 5px rgba(255,255,255,.03),inset 0 0 0 6px rgba(212,182,118,.3)}
+.top .av{width:36px;height:36px;padding:0;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#6B1A2F;color:#E3C98B;font-weight:700;border:1.5px solid #D4B676}
+.av img,.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.top #who{margin-left:auto;margin-right:10px;font-size:14px;color:#E4D3D2}
+.tile.lock::after{content:"Plus";position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#2A1608;font-weight:700;font-size:12px;border-radius:999px;padding:1px 9px}
+.pbn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:16px;padding:14px 16px;margin:0 0 16px;background:linear-gradient(135deg,#5B1226,#3A0A16);color:#F5F0DF;box-shadow:inset 0 0 0 1px rgba(212,182,118,.45)}
+.pbn b{color:#E3C98B;font-family:"Playfair Display",Georgia,serif;font-size:18px}.pbn small{color:#D3BFBE}
+.pbn::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);animation:swp 4.5s ease-in-out infinite}
+@keyframes swp{0%,55%{left:-80px}100%{left:110%}}
+.pg .fld{background:var(--surface);color:var(--ink);border-color:var(--line)}.pg .fld::placeholder{color:var(--mute)}.pg .fld:focus{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(212,182,118,.3)}
+.pg .fld:disabled{opacity:.65}.pg select.fld option{color:var(--ink);background:var(--surface)}.pg .lab{color:var(--mute)}
+.pg .sc button{border-color:var(--line);color:var(--ink)}.pg .sc button[aria-pressed="true"]{background:var(--navy);color:#E3C98B;border-color:var(--navy)}
+.pg .msg{color:var(--hot)}.pg .msg.ok{color:var(--low)}
+.btn.o2{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.panel{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px}
+.sh{font:700 18px "Playfair Display",Georgia,serif;margin:22px 0 10px;color:var(--gold)}
+.pcard{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#5B1226,#2A0710);color:#F5F0DF;border-radius:20px;padding:20px;box-shadow:inset 0 0 0 5px rgba(255,255,255,.03),inset 0 0 0 6px rgba(212,182,118,.32)}
+.pcard h2{color:#FBF4E2}.pcard .s{color:#D3BFBE}
+.avatar{position:relative;flex:none;width:84px;height:84px;border-radius:50%;overflow:hidden;cursor:pointer;display:grid;place-items:center;background:#6B1A2F;color:#E3C98B;font:700 34px "Playfair Display",Georgia,serif;border:2px solid #D4B676;transition:transform .25s}
+.avatar:hover{transform:scale(1.05)}.avatar em{position:absolute;left:0;right:0;bottom:0;background:rgba(20,5,9,.65);font:600 11px Hind,sans-serif;text-align:center;padding:2px 0;color:#F5F0DF}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 12px;border:1.5px solid var(--line);color:var(--mute)}
+.badge.on{background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#2A1608;border-color:transparent}
+.seg{display:flex;gap:8px}.seg button{flex:1;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:10px;font-weight:700;transition:all .2s}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#E3C98B;border-color:var(--navy);transform:translateY(-2px)}
+.plus{position:relative;text-align:center;border-radius:22px;padding:28px 20px;background:linear-gradient(160deg,#5B1226,#2A0710);color:#F5F0DF;box-shadow:inset 0 0 0 5px rgba(255,255,255,.03),inset 0 0 0 6px rgba(212,182,118,.38)}
+.plus h2{font:800 30px "Playfair Display",Georgia,serif;margin:0;color:#FBF4E2}
+.price b{font:800 60px "Playfair Display",Georgia,serif;color:#E3C98B;line-height:1.1}
+.feat{list-style:none;padding:0;margin:14px 0 18px;text-align:left}
+.feat li{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(212,182,118,.22)}.feat li:last-child{border:0}
+.feat i{font-style:normal;font-size:22px}.feat b{display:block}.feat small{color:#D3BFBE}
+.fine{font-size:12px;color:#C9B4B4;margin:6px 0 0}
+.chat{min-height:240px;max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:10px;margin:0 0 12px}
+.bub{max-width:86%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;animation:rise .35s}
+.bub.ai{background:var(--cell);border-bottom-left-radius:4px}.bub.me{align-self:flex-end;background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#2A1608;border-bottom-right-radius:4px}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mute);margin:0 2px;animation:bob 1s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+.cin{display:flex;gap:8px;align-items:center}.cin .fld{margin:0;flex:1}
+.faq{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;margin:0 0 8px;padding:0 14px}
+.faq summary{cursor:pointer;font-weight:600;padding:12px 0;list-style:none}.faq summary::after{content:"+";float:right;color:var(--gold);font-weight:700;transition:transform .3s}
+.faq[open] summary::after{transform:rotate(45deg)}.faq p{margin:0 0 12px;color:var(--mute);animation:rise .35s}
+.tk{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.tk small{color:var(--mute)}
+.ok-box{background:rgba(23,116,74,.14);border:1.5px solid var(--low);border-radius:12px;padding:10px 14px;margin:0 0 14px;animation:rise .4s}
+@media (prefers-reduced-motion:reduce){.pbn::after,.dots i,.tile i{animation:none}}
+.crest svg{display:block}
+.wm{font:800 17px "Playfair Display",Georgia,serif;letter-spacing:.22em;background:linear-gradient(180deg,#FBF4E2,#E3C98B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px}
+.brand .wm{font-size:20px}
+.tg{flex-basis:100%;margin:2px 0 0 40px;font:600 11px Hind,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#C9B4B4}
+.auth .tg{margin-bottom:8px}
+.top .upp{margin-left:8px;border:0;padding:6px 14px;background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#2A1608;font-weight:700}
+@media(max-width:540px){.top #who{display:none}.top .av{margin-left:auto}}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 4px}
+.plan{position:relative;display:flex;flex-direction:column;gap:2px;text-align:center;padding:20px 8px 14px;border-radius:16px;border:1.5px solid rgba(212,182,118,.35);background:rgba(255,255,255,.05);color:#F5F0DF;transition:transform .25s,border-color .25s,background .25s,box-shadow .25s}
+.plan b{font:800 34px "Playfair Display",Georgia,serif;color:#E3C98B;line-height:1.1}
+.plan small,.plan em{color:#D3BFBE;font-size:12px;font-style:normal}
+.plan[aria-pressed="true"]{border-color:#E3C98B;background:rgba(212,182,118,.16);transform:translateY(-4px) scale(1.03);box-shadow:0 16px 30px -16px #000}
+.best{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#EBD9A8,#B8924A);color:#2A1608;font-size:11px;font-weight:700;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:0 0 18px}
+.dc{background:var(--surface);border-radius:16px;padding:14px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line),inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--line)}
+.dn{display:block;font:800 30px "Playfair Display",Georgia,serif;color:var(--gold);line-height:1.2}
+.dc small{color:var(--mute)}
+.xd{display:block;margin:6px auto 0;font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:2px 6px}
+.lk{background:none;border:0;color:var(--gold);text-decoration:underline;font-size:12px;padding:0;display:block;margin:2px auto 0}
+.tmr{margin-left:auto;font-weight:700;color:var(--gold);white-space:nowrap}
+.tmr.low{color:var(--hot);animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.35}}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px}
+.bc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.bc i{display:block;width:100%;height:var(--h);min-height:4px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#EBD9A8,#B8924A);transform-origin:bottom;animation:grow .8s both}
+@keyframes grow{from{transform:scaleY(0)}}
+.bc small{font-size:11px;color:var(--mute)}
+.rvs{padding-top:8px;padding-bottom:48px}
+.rvh{font:800 26px "Playfair Display",Georgia,serif;text-align:center;margin:0 0 12px}
+.rsum{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 16px}
+.rsum b{font:800 52px "Playfair Display",Georgia,serif;color:var(--gold);line-height:1}.rsum small{display:block;color:var(--mute)}
+.st{color:var(--line);font-size:18px}.st.on{color:#D4B676}
+.rform{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:0 0 16px}
+.rin{display:flex;gap:4px;margin:0 0 10px}
+.rs{background:none;border:0;font-size:32px;line-height:1;color:var(--line);padding:0 2px;transition:transform .15s,color .2s}
+.rs:hover{transform:scale(1.25)}.rs.on{color:#D4B676}
+.rvs .fld{background:var(--surface);color:var(--ink);border-color:var(--line)}.rvs .fld::placeholder{color:var(--mute)}.rvs .msg{color:var(--hot)}
+.rc{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px;animation:rise .4s}
+.rh{display:flex;gap:10px;align-items:center}.rh small{margin-left:auto;color:var(--mute)}
+.rav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6B1A2F,#3A0A16);color:#E3C98B;font-weight:700}
+.rc p{margin:8px 0 0}
+@media (prefers-reduced-motion:reduce){.bc i,.tmr.low{animation:none}}
+/* structured, animated dashboard */
+.greet{margin:0 0 14px}.greet h2{font:800 28px "Playfair Display",Georgia,serif;margin:0}.greet p{margin:2px 0 0;color:var(--mute)}
+.dash .dc.rv{transition-delay:0ms}
+button.dc{font:inherit;color:inherit;cursor:pointer;border:0;transition:transform .25s}
+button.dc:hover{transform:translateY(-4px)}
+.groups{display:block}
+.qn{display:flex;gap:8px;justify-content:center;margin:0 0 4px;position:sticky;top:calc(58px + env(safe-area-inset-top,0px));z-index:10;padding:8px 0;background:linear-gradient(var(--bg) 70%,transparent)}
+.qn button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 16px;font-weight:600;font-size:14px;transition:all .25s}
+.qn button:hover{background:var(--navy);color:#E3C98B;border-color:var(--navy);transform:translateY(-2px)}
+.gs{scroll-margin-top:110px}
+.gh{display:flex;justify-content:space-between;align-items:flex-end;margin:20px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.gh h3{font:800 22px "Playfair Display",Georgia,serif;margin:0}.gh small{color:var(--mute)}
+.gc{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--navy);color:#E3C98B}
+.tile.rv{transform:translateY(24px) scale(.96);filter:blur(4px)}
+.tile.rv.in{filter:none;transform:none;transition:opacity .6s ease var(--d,0ms),transform .6s cubic-bezier(.2,.8,.2,1) var(--d,0ms),filter .6s ease var(--d,0ms),border-color .25s,box-shadow .25s}
+.tile.rv.in:hover{transform:translateY(-6px)}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(212,182,118,.2) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.tile:hover::before{transform:translateX(120%)}
+.tile u{position:absolute;right:14px;bottom:12px;text-decoration:none;color:var(--gold);font-weight:700;transition:transform .25s}
+.tile:hover u{transform:translateX(6px)}
+.tile:hover i{animation-duration:1s}
+/* flashcards */
+.fcw{perspective:1000px;margin:6px 0 14px}
+.fc{position:relative;min-height:230px;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.fc.flip{transform:rotateY(180deg)}
+.ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line),inset 0 0 0 5px var(--surface),inset 0 0 0 6px var(--gold2)}
+.ff p{margin:6px 0;font:700 21px/1.35 "Playfair Display",Georgia,serif}
+.ff small{color:var(--gold);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:11px}.ff em{color:var(--mute);font-size:12px;font-style:normal}
+.ff.fb{transform:rotateY(180deg);background:linear-gradient(160deg,#5B1226,#2A0710);color:#F5F0DF;box-shadow:inset 0 0 0 6px rgba(212,182,118,.4)}
+.ff.fb small{color:#E3C98B}
+.fcb{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px;animation:rise .4s}
+.fcdone{text-align:center}.fcdone .big{font-size:40px;display:block;animation:bob 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.fc{transition:none}.tile.rv{filter:none}.fcdone .big{animation:none}}
+/* policies, consent, refunds */
+.legal h3{font:700 18px "Playfair Display",Georgia,serif;margin:22px 0 4px;color:var(--gold)}
+.legal p{margin:0;line-height:1.65}
+.ll{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:14px 0 0}
+.ll button,button.lnk{background:none;border:0;padding:0;font:inherit;font-size:13px;color:inherit;text-decoration:underline;cursor:pointer;opacity:.85}
+button.lnk{font-size:inherit;color:var(--gold);opacity:1}
+.card .ll{color:#C9B4B4}
+.lf{text-align:center;color:var(--mute);font-size:13px;padding-bottom:40px}
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#E4D3D2;margin:0 0 10px}
+.agree input{margin-top:3px;flex:none}.agree button.lnk{color:#E3C98B;font-size:13px}
+.modal .fld{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.modal select.fld option{color:var(--ink)}
+.steps{padding:0 0 4px}.steps p{margin:0 0 8px;color:var(--ink)}.steps .ans{font-weight:700;color:var(--gold)}.tk .chip{flex:none}</style>
+</head>
+<body>
+<div id="vLogin" class="view hid"></div><div id="vProfile" class="view hid"></div><div id="vHome" class="view hid"><div class="top"><b><span class="crest"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z" fill="currentColor" stroke="none"/></svg></span><span class="wm">COMPASS</span></b><span id="who"></span><button class="av" id="avb" data-go="profile" aria-label="Open profile"></button><button class="upp" id="upp" data-go="upgrade">Upgrade</button></div><header class="hero">
+  <div id="fx" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div>
+      <div class="brand"><span class="crest"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z" fill="currentColor" stroke="none"/></svg></span><span class="wm">COMPASS</span><span class="tg">Your direction to the top</span></div>
+      <h1>Study what the board keeps asking.</h1>
+      <p class="lead">Chapter-wise repeated questions from past UP Board papers, so your revision starts where marks are.</p>
+      <div class="quote" id="quote"><p class="qh"></p><p class="qe"></p></div>
+      <button class="cta" data-go="chapters" style="border:0;cursor:pointer;font:inherit;font-weight:700">See the chapters</button>
+      <div class="stats"><div><b id="s1">3</b>subjects</div><div><b id="s2">0</b>chapters</div><div><b id="s3">8</b>years of papers</div></div>
+    </div>
+    <svg class="scene" viewBox="0 0 400 300" role="img" aria-label="Illustration: a student on stage receiving a trophy and medal at a board topper felicitation">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0E0B8"/><stop offset="1" stop-color="#A98240"/></linearGradient>
+        <linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6ECD2" stop-opacity=".5"/><stop offset="1" stop-color="#F6ECD2" stop-opacity="0"/></linearGradient>
+        <clipPath id="tc"><path d="M168 118h44l-4 34q-4 14-18 16-14-2-18-16z"/></clipPath>
+      </defs>
+      <polygon class="glow" points="150,0 250,0 340,250 60,250" fill="url(#sp)"/>
+      <rect x="0" y="246" width="400" height="54" fill="#2A0710"/>
+      <rect x="0" y="246" width="400" height="4" fill="url(#g)"/>
+      <rect x="40" y="34" width="320" height="34" rx="6" fill="#6B1A2F" stroke="#D4B676" stroke-width="1.5"/>
+      <text x="200" y="57" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="800" font-size="19" fill="#EBD9A8">Board Topper Felicitation</text>
+      <!-- student -->
+      <circle cx="130" cy="130" r="17" fill="#E9B98F"/>
+      <path d="M112 124l18-10 18 10-18 9z" fill="#2A0710"/><rect x="123" y="118" width="14" height="6" fill="#2A0710"/>
+      <path d="M148 124v16" stroke="#D4B676" stroke-width="2"/><circle cx="148" cy="142" r="2.5" fill="#D4B676"/>
+      <path d="M96 246v-66q0-26 34-26t34 26v66z" fill="#F5F0DF"/><path d="M130 154v92" stroke="#A98240" stroke-width="3"/>
+      <!-- official -->
+      <circle cx="290" cy="128" r="17" fill="#D9A47A"/><path d="M273 122q17-16 34 0z" fill="#1E1A28"/>
+      <path d="M252 246v-68q0-26 38-26t38 26v68z" fill="#E8E2CF"/>
+      <path d="M262 160l28 86 28-86" fill="none" stroke="#D4B676" stroke-width="7" opacity=".9"/>
+      <g class="hand"><path d="M262 190q-30 6-50 -6" stroke="#E8E2CF" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+      <!-- medal -->
+      <path d="M186 168l8 22 8-22" fill="#C0213A"/><circle cx="194" cy="198" r="10" fill="url(#g)" stroke="#6E4F1F" stroke-width="1.5"/>
+      <!-- trophy -->
+      <g transform="translate(-4 -2)">
+        <path d="M168 118h44l-4 34q-4 14-18 16-14-2-18-16z" fill="url(#g)"/>
+        <path d="M168 124q-14 0-12 14t18 12M212 124q14 0 12 14t-18 12" fill="none" stroke="#A98240" stroke-width="4"/>
+        <rect x="186" y="168" width="8" height="12" fill="#A98240"/><rect x="176" y="180" width="28" height="8" rx="2" fill="url(#g)"/>
+        <g clip-path="url(#tc)"><rect class="shine" x="160" y="112" width="12" height="60" fill="#fff" opacity=".6" transform="skewX(-18)"/></g>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="wrap cats"><h2>Your study space</h2><div class="orn"><i></i></div><div id="plusbar"></div><div id="dash"></div><div class="grid" id="grid"></div></section><section class="wrap rvs" id="rvw"></section><footer class="wrap lf" id="lf"></footer></div><div id="vPage" class="view hid"></div><div id="vChapters" class="view hid"><div class="top"><button data-go="home">← Home</button><b>Chapter Analysis</b><span></span></div><main class="wrap" id="start">
+  <div class="chips" role="group" aria-label="Board and class">
+    <button class="chip" aria-pressed="true">UP Board</button>
+    <button class="chip" disabled title="Coming soon">CBSE (soon)</button>
+    <button class="chip" aria-pressed="true">Class 10</button>
+    <button class="chip" disabled title="Coming soon">Class 12 (soon)</button>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="note" id="note"></div>
+  <div class="bar">
+    <label>Sort by <select id="sort"><option value="syl">Syllabus order</option><option value="freq">Most repeated</option></select></label>
+    <label><input type="checkbox" id="demo"> Preview with sample numbers</label>
+  </div>
+  <div id="list"></div>
+  <footer>Priority is based on how often a chapter appeared in past papers. It shows what is likely, not what is certain, so study the full syllabus too.</footer>
+</main></div>
+
+<script>
+// ---- DATA: fill after the papers are analysed. real:{"Chapter name":{y:[2019,2022],q:[{t:"question",y:[2019,2022]}]}} ----
+var YEARS=[2018,2019,2020,2021,2022,2023,2024,2025];
+var DATA={
+ maths:{label:"Maths",groups:[{g:"",ch:["Real Numbers","Polynomials","Pair of Linear Equations in Two Variables","Quadratic Equations","Arithmetic Progressions","Triangles","Coordinate Geometry","Introduction to Trigonometry","Some Applications of Trigonometry","Circles","Constructions","Areas Related to Circles","Surface Areas and Volumes","Statistics","Probability"]}]},
+ science:{label:"Science",groups:[{g:"",ch:["Chemical Reactions and Equations","Acids, Bases and Salts","Metals and Non-metals","Carbon and its Compounds","Life Processes","Control and Coordination","How do Organisms Reproduce?","Heredity and Evolution","Light: Reflection and Refraction","The Human Eye and the Colourful World","Electricity","Magnetic Effects of Electric Current","Our Environment"]}]},
+ sst:{label:"Social Science",groups:[
+  {g:"History",ch:["The Rise of Nationalism in Europe","Nationalism in India","The Making of a Global World","The Age of Industrialisation","Print Culture and the Modern World"]},
+  {g:"Geography",ch:["Resources and Development","Forest and Wildlife Resources","Water Resources","Agriculture","Minerals and Energy Resources","Manufacturing Industries","Lifelines of National Economy"]},
+  {g:"Political Science",ch:["Power Sharing","Federalism","Democracy and Diversity","Gender, Religion and Caste","Political Parties","Outcomes of Democracy"]},
+  {g:"Economics",ch:["Development","Sectors of the Indian Economy","Money and Credit","Globalisation and the Indian Economy","Consumer Rights"]}]}
+};
+var QUOTES=[
+ ["आज का एक चैप्टर, कल के नंबरों की नींव है।","One chapter today is the foundation of tomorrow’s marks."],
+ ["टॉपर बनने के लिए जागना नहीं, जमकर पढ़ना ज़रूरी है।","Toppers aren’t made by late nights, but by steady, smart study."],
+ ["जो सवाल बार-बार आते हैं, उन्हें पहले पक्का करो।","Master the questions that keep coming back."],
+ ["छोटी-छोटी कोशिशें ही बड़ी जीत बनती हैं।","Small efforts, repeated daily, become big wins."],
+ ["डर को योजना में बदलो, परीक्षा आसान लगेगी।","Turn fear into a plan, and the exam feels lighter."],
+ ["मंच पर तुम्हारा नाम भी हो सकता है, बस आज शुरू करो।","Your name can be on that stage too. Start today."]
+];
+var state={sub:"maths",sort:"syl",demo:false};
+var done={};function prog(b){var a=b.querySelectorAll(".q"),d=b.querySelectorAll(".q.done").length;b.querySelector(".pt").textContent=d+" of "+a.length+" revised";b.querySelector(".pb i").style.width=(a.length?d/a.length*100:0)+"%"}
+var $=function(i){return document.getElementById(i)};
+
+function norm(name){
+  var real=(DATA[state.sub].real||{})[name];
+  if(real)return{name:name,y:real.y,q:real.q||[]};
+  if(!state.demo)return{name:name,y:null,q:[]};
+  var h=0;for(var k=0;k<name.length;k++)h=(h*31+name.charCodeAt(k))%997;
+  var n=1+h%8,ys=[];
+  YEARS.forEach(function(y,j){if((h>>j&1)||ys.length<n&&j%2==0)ys.push(y)});
+  ys=ys.slice(0,n);
+  return{name:name,y:ys,q:[{t:"Sample question type for this chapter (demo only)",y:ys.slice(0,3)},{t:"Another sample repeated question (demo only)",y:ys.slice(0,2)}]};
+}
+function pri(c){if(!c.y)return"Pending";var n=c.y.length;return n>=6?"High":n>=3?"Medium":"Low"}
+
+function render(){
+  var s=DATA[state.sub];
+  $("tabs").innerHTML=Object.keys(DATA).map(function(k){return'<button class="tab" role="tab" data-k="'+k+'" aria-selected="'+(k===state.sub)+'">'+DATA[k].label+'</button>'}).join("");
+  $("note").textContent=state.demo?"These are sample numbers to show how the page will look. They are not real results.":"Past papers are being added. Each chapter will show the years it appeared in and its repeated questions.";
+  var html="";
+  s.groups.forEach(function(g){
+    var rows=g.ch.map(norm);
+    if(state.sort==="freq")rows.sort(function(a,b){return(b.y?b.y.length:-1)-(a.y?a.y.length:-1)});
+    if(g.g)html+='<div class="grp rv">'+g.g+'</div>';
+    rows.forEach(function(c){
+      var p=pri(c),n=c.y?c.y.length:0,i=0,num=(html.match(/class="ch /g)||[]).length+1;
+      var strip=YEARS.map(function(y){var on=c.y&&c.y.indexOf(y)>-1;return'<span class="cell'+(on?' on':'')+'" style="--i:'+(on?i++:0)+'">'+String(y).slice(2)+'</span>'}).join("");
+      var dn=0,qs;
+      if(c.q.length){qs=c.q.map(function(q,k){var key=state.sub+"|"+c.name+"|"+k,d=done[key];if(d)dn++;return'<div class="q'+(d?' done':'')+'" data-k="'+key+'" style="--i:'+k+'"><span class="qn">'+(k+1)+'</span><div><p class="qt">'+q.t+'</p><div class="ys"><span class="rp">×'+q.y.length+'</span>'+q.y.map(function(y){return'<span class="yc">'+y+'</span>'}).join("")+'</div></div><button class="ck" aria-label="Mark as revised" aria-pressed="'+!!d+'"></button></div>'}).join("");
+        qs='<div class="prog"><span class="pt">'+dn+' of '+c.q.length+' revised</span><span class="pb"><i style="width:'+(dn/c.q.length*100)+'%"></i></span></div>'+qs}
+      else qs='<div class="sk"><i></i><i></i><i></i></div><p class="empty">Repeated questions will appear here once the papers are analysed.</p>';
+      html+='<div class="ch rv" style="--d:'+(num%8*60)+'ms"><button class="hd" aria-expanded="false"><span class="no">'+num+'</span><span class="mid"><span class="nm">'+c.name+'</span><span class="heat"><i style="--w:'+(n/YEARS.length*100)+'%"></i></span></span><span class="rt"><span class="cnt">'+(c.y?n+'/'+YEARS.length:'')+'</span><span class="tag '+p+'">'+p+'</span><span class="chev"></span></span><span class="strip" aria-hidden="true">'+strip+'</span></button><div class="bw"><div class="bd"><div class="bi">'+qs+'</div></div></div></div>';
+    });
+  });
+  $("list").innerHTML=html;
+  if(window.IO)window.IO.disconnect();
+  window.IO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");window.IO.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll(".rv").forEach(function(el){window.IO?window.IO.observe(el):el.classList.add("in")});
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest(".tab");if(t){state.sub=t.dataset.k;render();return}
+  var k=e.target.closest(".ck");if(k){var q=k.closest(".q"),on=k.getAttribute("aria-pressed")!=="true";k.setAttribute("aria-pressed",on);q.classList.toggle("done",on);done[q.dataset.k]=on;prog(q.closest(".bi"));return}
+  var h=e.target.closest(".hd");if(h){var c=h.parentNode;c.classList.toggle("open");h.setAttribute("aria-expanded",c.classList.contains("open"))}
+});
+$("sort").addEventListener("change",function(){state.sort=this.value;render()});
+$("demo").addEventListener("change",function(){state.demo=this.checked;render()});
+
+// hero: stats, confetti, stars, quote rotation
+var tot=0;Object.keys(DATA).forEach(function(k){DATA[k].groups.forEach(function(g){tot+=g.ch.length})});
+$("s2").textContent=tot;$("s3").textContent=YEARS.length;
+var fx=$("fx"),cols=["#E3C98B","#F6ECD2","#C0213A","#D4B676"],frag="";
+for(var i=0;i<22;i++)frag+='<span class="cf" style="left:'+(Math.random()*100).toFixed(1)+'%;background:'+cols[i%4]+';animation-duration:'+(6+Math.random()*6).toFixed(1)+'s;animation-delay:'+(Math.random()*8).toFixed(1)+'s"></span>';
+for(var j=0;j<18;j++)frag+='<span class="tw" style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*70).toFixed(1)+'%;animation-delay:'+(Math.random()*3).toFixed(1)+'s"></span>';
+fx.innerHTML=frag;
+var qi=0,qb=$("quote");
+function showQ(){var q=QUOTES[qi%QUOTES.length];qb.children[0].textContent=q[0];qb.children[1].textContent=q[1];qb.classList.remove("swap");void qb.offsetWidth;qb.classList.add("swap");qi++}
+showQ();setInterval(showQ,5500);
+/* ---- app: login, profile, home, content, tests ---- */
+var U=null,SUBJ=["Maths","Science","Social Science"],EXTRA=["Hindi","English","Sanskrit","Computer","Home Science","Drawing","Agriculture"],DK={"Maths":"maths","Science":"science","Social Science":"sst"};
+var LINKS={},TAKEN=["rahul","priya","aman","admin"],TQ=null,FILES=[],SM=null; // LINKS: {"papers|Maths|UP Board 2025 paper with solutions":"https://..."}
+var KINDS={papers:{t:"Sample Papers",g:"📄",d:"Solved papers from past years"},model:{t:"Model Papers",g:"📝",d:"Practice sets in board pattern"},notes:{t:"Short Notes",g:"📒",d:"Quick revision, chapter by chapter"},videos:{t:"Lecture Videos",g:"▶",d:"Watch and learn at your own pace"}};
+var COH=[];for(var ci=0,sd=7;ci<40;ci++){sd=(sd*9301+49297)%233280;COH.push(Math.round(35+sd/233280*60))}
+var TESTS={"Maths|1":{title:"Maths Predictable Set 1",
+ mcq:[{q:"HCF of 12 and 18 is",o:["2","3","6","36"],a:2,s:"12 = 2² × 3 and 18 = 2 × 3², so HCF = 2 × 3 = 6."},
+  {q:"Sum of the zeroes of x² − 5x + 6 is",o:["−5","5","6","−6"],a:1,s:"Sum of zeroes = −b/a = 5."},
+  {q:"The roots of x² + 4x + 4 = 0 are",o:["real and distinct","real and equal","not real","none of these"],a:1,s:"Discriminant = 16 − 16 = 0, so the roots are real and equal."},
+  {q:"The 10th term of the AP 2, 5, 8, … is",o:["27","29","30","32"],a:1,s:"a = 2, d = 3, so a₁₀ = 2 + 9 × 3 = 29."},
+  {q:"sin²θ + cos²θ equals",o:["0","1","2","tan²θ"],a:1,s:"This is a basic trigonometric identity."},
+  {q:"Probability of getting a head in one toss of a coin",o:["0","1/4","1/2","1"],a:2,s:"One favourable outcome out of 2 equally likely outcomes."}],
+ sub:[{q:"Prove that √2 is irrational.",m:3,sol:"Assume √2 = p/q in lowest terms (p, q co-prime). Then 2q² = p², so 2 divides p², hence 2 divides p. Let p = 2k: 2q² = 4k², so q² = 2k² and 2 divides q. Then p and q share the factor 2, which contradicts co-primality. So √2 is irrational."},
+  {q:"Solve 2x + 3y = 11 and 2x − 4y = −24, and hence find m if y = mx + 3.",m:3,sol:"Subtract the equations: 7y = 35, so y = 5. Then 2x + 15 = 11, so x = −2. Put in y = mx + 3: 5 = −2m + 3, so m = −1."}]}};
+try{U=JSON.parse(localStorage.getItem("ps_user")||"null")}catch(e){}
+try{if(window.claude&&claude.use)claude.use("sample").then(function(s){SM=s}).catch(function(){})}catch(e){}
+function save(){try{localStorage.setItem("ps_user",JSON.stringify(U))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function go(v){["Login","Profile","Home","Page","Chapters"].forEach(function(n){$("v"+n).classList.toggle("hid",n!==v)});window.scrollTo(0,0)}
+function rev(r){r.querySelectorAll(".rv:not(.in)").forEach(function(el){setTimeout(function(){el.classList.add("in")},40)})}
+function bar(t){return'<div class="top"><button data-go="home">← Home</button><b>'+esc(t)+'</b><span></span></div>'}
+function uSubs(){return SUBJ.concat(U.subs||[])}
+
+/* login */
+function viewLogin(){go("Login");$("vLogin").innerHTML='<div class="auth"><div class="card"><div class="brand"><span class="crest"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z" fill="currentColor" stroke="none"/></svg></span><span class="wm">COMPASS</span><span class="tg">Your direction to the top</span></div><h2>Welcome, future topper</h2><p class="s">Log in to unlock papers, notes, videos and tests for your board exam.</p><div id="lg"></div></div></div>';step1()}
+function step1(){
+ $("lg").innerHTML='<button class="btn w" id="bg"><b style="color:#4285F4;font-size:20px">G</b> Continue with Google</button><div class="or">or use email or phone</div><input class="fld" id="ct" placeholder="Email or 10-digit mobile number" autocomplete="username"><div class="msg" id="lm"></div><button class="btn" id="bo">Send OTP</button><p class="s" style="font-size:12px;margin:6px 0 0">Demo mode: no real account is used and no SMS is sent.</p>';
+ $("bg").onclick=function(){U={via:"Google"};viewProfile()};
+ $("bo").onclick=function(){var v=$("ct").value.trim();if(!/^\S+@\S+\.\S+$/.test(v)&&!/^[6-9]\d{9}$/.test(v)){$("lm").textContent="Enter a valid email or 10-digit mobile number.";return}step2(v)}}
+function step2(v){
+ $("lg").innerHTML='<p class="s">We sent a 6-digit code to '+esc(v)+'. In this demo, type any 6 digits.</p><input class="fld" id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP"><div class="msg" id="lm"></div><button class="btn" id="bv">Verify and continue</button><button class="btn o" id="bb">Change email or number</button>';
+ $("bv").onclick=function(){if(!/^\d{6}$/.test($("otp").value)){$("lm").textContent="Enter the 6-digit code.";return}U={via:v};viewProfile()};
+ $("bb").onclick=step1}
+
+/* profile */
+function viewProfile(){go("Profile");
+ var yrs=[2027,2028,2029,2030].map(function(y){return'<option>'+y+'</option>'}).join("");
+ $("vProfile").innerHTML='<div class="auth"><div class="card" style="max-width:460px"><h2>Set up your profile</h2><p class="s">A few details so we show the right content and rank you with your class.</p><label class="lab" for="pn">Your name</label><input class="fld" id="pn" placeholder="Full name" autocomplete="name"><label class="lab" for="pu">Choose a username</label><input class="fld" id="pu" placeholder="e.g. ankit2027" autocomplete="off"><div class="msg" id="um"></div><label class="lab" for="pd">Date of birth</label><input class="fld" id="pd" type="date"><label class="lab" for="pc">Class</label><select class="fld" id="pc"><option value="10">Class 10</option><option disabled>Class 12 (coming soon)</option></select><label class="lab" for="py">Year you will give the board exam</label><select class="fld" id="py">'+yrs+'</select><span class="lab">Additional subjects (optional)</span><div class="sc" id="ps">'+EXTRA.map(function(s){return'<button type="button" aria-pressed="false">'+s+'</button>'}).join("")+'</div><div class="msg" id="pm"></div><button class="btn" id="pgo">Start learning</button></div></div>';
+ var chips=document.querySelectorAll("#ps button"),pu=$("pu"),um=$("um");
+ chips.forEach(function(b){b.onclick=function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")}});
+ function chk(){var v=pu.value.trim().toLowerCase();if(pu.value!==v)pu.value=v;um.className="msg";if(!v){um.textContent="";return false}
+  if(!/^[a-z0-9_]{4,16}$/.test(v)){um.textContent="Use 4 to 16 letters, numbers or underscore.";return false}
+  if(TAKEN.indexOf(v)>-1){um.textContent="That username is taken. Try another.";return false}
+  um.className="msg ok";um.textContent="Username is available";return true}
+ pu.oninput=chk;
+ $("pn").onblur=function(){if(!pu.value&&this.value){pu.value=this.value.toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,10)+(10+Math.floor(Math.random()*90));chk()}};
+ $("pgo").onclick=function(){var n=$("pn").value.trim(),d=$("pd").value,m=$("pm");m.textContent="";
+  if(n.length<2){m.textContent="Enter your name.";return}
+  if(!chk()){m.textContent="Choose a valid, available username.";return}
+  var yb=d?+d.slice(0,4):0;if(!d||yb<1995||yb>2018){m.textContent="Enter a valid date of birth.";return}
+  var subs=[];chips.forEach(function(b){if(b.getAttribute("aria-pressed")==="true")subs.push(b.textContent)});
+  U.name=n;U.username=pu.value;U.dob=d;U.cls=$("pc").value;U.year=$("py").value;U.subs=subs;U.done=true;U.paid=U.paid||{};save();toHome()}}
+
+/* home */
+function toHome(){go("Home");$("who").textContent="Hi, "+U.name;
+ var t=[["chapters","📊","Chapter Analysis","Most repeated chapters and questions",""]].concat(Object.keys(KINDS).map(function(k){return[k,KINDS[k].g,KINDS[k].t,KINDS[k].d,""]})).concat([["tests","🏆","Tests and Rank","Predicted questions with solutions","pay"]]);
+ $("grid").innerHTML=t.map(function(x,i){return'<button class="tile rv '+x[4]+'" data-go="'+x[0]+'" style="--d:'+i*70+'ms"><i>'+x[1]+'</i><b>'+x[2]+'</b><span>'+x[3]+'</span></button>'}).join("");rev($("vHome"))}
+
+/* content lists */
+function chaps(s){var d=DATA[DK[s]];if(!d)return["Unit 1","Unit 2","Unit 3","Unit 4","Unit 5"];var a=[];d.groups.forEach(function(g){a=a.concat(g.ch)});return a}
+function itemsFor(k,s){if(k==="papers")return YEARS.slice().reverse().map(function(y){return"UP Board "+y+" paper with solutions"});if(k==="model")return[1,2,3,4,5].map(function(n){return"Model Paper "+n});return chaps(s).map(function(c){return(k==="videos"?"Lecture: ":"Short notes: ")+c})}
+function subTabs(fn,s){return'<div class="chips">'+uSubs().map(function(x){return'<button class="chip" data-fn="'+fn+'" data-s="'+esc(x)+'" aria-pressed="'+(x===s)+'">'+esc(x)+'</button>'}).join("")+'</div>'}
+function pageList(kind,sub){sub=sub||uSubs()[0];var K=KINDS[kind];
+ $("vPage").innerHTML=bar(K.t)+'<div class="pg"><h2>'+K.t+'</h2><p class="s">'+K.d+'. Class '+esc(U.cls)+', exam '+esc(U.year)+'.</p>'+subTabs(kind,sub)+itemsFor(kind,sub).map(function(t,i){var l=LINKS[kind+"|"+sub+"|"+t];return'<div class="item rv" style="--d:'+i*50+'ms"><span class="th">'+K.g+'</span><div><b>'+esc(t)+'</b><small>'+esc(sub)+'</small></div>'+(l&&/^https:\/\//.test(l)?'<a class="pbtn go" href="'+esc(l)+'" target="_blank" rel="noopener">Open</a>':'<span class="soon go">Coming soon</span>')+'</div>'}).join("")+'</div>';
+ go("Page");rev($("vPage"))}
+
+/* tests */
+function pageTests(sub){sub=sub||SUBJ[0];
+ var h=bar("Tests and Rank")+'<div class="pg"><h2>Predictable question tests</h2><p class="s">Each test costs ₹10. Solve the MCQs, upload photos of your written answers, get your score and see your rank in Class '+esc(U.cls)+'.</p>'+subTabs("tests",sub);
+ [1,2,3].forEach(function(n,i){var key=sub+"|"+n,T=TESTS[key],paid=(U.paid||{})[key];
+  h+='<div class="item rv" style="--d:'+i*60+'ms"><span class="th">🏆</span><div><b>'+esc(sub)+' Predictable Set '+n+'</b><small>'+(T?T.mcq.length+' MCQs + '+T.sub.length+' written answers':'Questions being added')+'</small></div>'+(T?'<button class="pbtn go" data-t="'+esc(key)+'">'+(paid?'Start':'Unlock ₹10')+'</button>':'<span class="soon go">Coming soon</span>')+'</div>'});
+ $("vPage").innerHTML=h+'</div>';go("Page");rev($("vPage"))}
+function pay(key){var o=document.createElement("div");o.className="ov";
+ o.innerHTML='<div class="modal"><h3 class="mh">Unlock this test</h3><p style="margin:0 0 14px">Pay ₹10 to get the predicted questions with full solutions and your class rank.</p><button class="btn" id="py2">Pay ₹10 (demo)</button><button class="btn o" id="pcx" style="color:var(--ink);border-color:var(--line)">Cancel</button><p style="font-size:12px;color:var(--mute);margin:0">Demo only: nothing is charged. A real UPI payment needs a payment gateway such as Razorpay.</p></div>';
+ document.body.appendChild(o);
+ o.querySelector("#pcx").onclick=function(){o.remove()};
+ o.querySelector("#py2").onclick=function(){U.paid=U.paid||{};U.paid[key]=true;save();o.remove();startTest(key)}}
+function startTest(key){TQ=TESTS[key];FILES=[];var T=TQ,N=T.mcq.length;
+ var h=bar(T.title)+'<div class="pg"><h2>'+esc(T.title)+'</h2><div class="prog"><span class="pt" id="ans">0 of '+N+' answered</span><span class="pb"><i id="pbar" style="width:0"></i></span></div>';
+ T.mcq.forEach(function(q,i){h+='<div class="mq rv" style="--d:'+i*40+'ms"><p>Q'+(i+1)+'. '+esc(q.q)+'</p>'+q.o.map(function(o,j){return'<label class="op"><input type="radio" name="m'+i+'" value="'+j+'">'+esc(o)+'</label>'}).join("")+'<div class="sol hid" id="ms'+i+'"></div></div>'});
+ T.sub.forEach(function(s,i){h+='<div class="mq rv"><p>Q'+(N+i+1)+'. ('+s.m+' marks) '+esc(s.q)+'</p><label class="up">Upload a photo of your written answer<input type="file" accept="image/*" id="f'+i+'" hidden><span id="pv'+i+'"></span></label><div id="sr'+i+'"></div></div>'});
+ $("vPage").innerHTML=h+'<button class="btn" id="sb">Submit test</button><div id="res"></div></div>';go("Page");rev($("vPage"))}
+function mOpts(m){var s="";for(var i=0;i<=m;i++)s+='<option>'+i+'</option>';return s}
+function submitTest(){var T=TQ,sc=0;
+ T.mcq.forEach(function(q,i){var c=document.querySelector('input[name="m'+i+'"]:checked');
+  document.querySelectorAll('input[name="m'+i+'"]').forEach(function(r){r.disabled=true;if(+r.value===q.a)r.parentNode.classList.add("right");else if(r.checked)r.parentNode.classList.add("wrong")});
+  if(c&&+c.value===q.a)sc++;
+  var b=$("ms"+i);b.classList.remove("hid");b.textContent=(c?(+c.value===q.a?"Correct. ":"Not quite. "):"Not answered. ")+"Answer: "+q.o[q.a]+". "+q.s});
+ T.mc=sc;
+ T.sub.forEach(function(s,i){var f=FILES[i];
+  $("sr"+i).innerHTML='<div class="sol"><b>Model solution:</b> '+esc(s.sol)+'</div>'+(f?'<label class="lab2">Marks for your answer (compare with the solution): <select id="mk'+i+'" data-m="1">'+mOpts(s.m)+'</select></label>'+(SM?'<button class="pbtn" data-ck="'+i+'">Check with Claude</button><div class="sol hid" id="fb'+i+'"></div>':''):'<div class="sol">No image uploaded, so 0 marks.</div>')});
+ $("sb").classList.add("hid");result();$("res").scrollIntoView({behavior:"smooth"})}
+function result(){var T=TQ,tot=T.mcq.length,got=T.mc;
+ T.sub.forEach(function(s,i){tot+=s.m;var k=$("mk"+i);if(k)got+=+k.value});
+ var pct=Math.round(got/tot*100),rank=1+COH.filter(function(x){return x>pct}).length,n=COH.length+1;
+ var rows=COH.map(function(x,i){return{n:"Student "+(i+1),p:x}});rows.push({n:U.username,p:pct,me:1});
+ rows.sort(function(a,b){return b.p-a.p||(b.me?1:0)-(a.me?1:0)});
+ var top=rows.slice(0,5);if(rank>5)top.push({n:U.username,p:pct,me:1,r:rank});
+ $("res").innerHTML='<div class="score"><span>Your score</span><b>'+got+' / '+tot+'</b>'+pct+'% · Rank '+rank+' of '+n+' in Class '+esc(U.cls)+'<br><small>Ranked against a sample group of students. Real ranks appear as more students take the test.</small></div><table class="lb">'+top.map(function(r,i){return'<tr class="'+(r.me?'me':'')+'"><td>#'+(r.r||i+1)+'</td><td>'+esc(r.n)+(r.me?' (you)':'')+'</td><td>'+r.p+'%</td></tr>'}).join("")+'</table>'}
+function check(i,btn){var f=FILES[i],s=TQ.sub[i];if(!f||!SM)return;btn.disabled=true;btn.textContent="Checking...";
+ SM("You are a fair class 10 board examiner. Question: "+s.q+"\nModel solution: "+s.sol+"\nMaximum marks: "+s.m+"\nThe attached image is the student’s handwritten answer. Reply with only JSON like {\"marks\":2,\"feedback\":\"one short sentence\"}.",{images:[f],modelTier:"quick"}).then(function(r){
+  var j=JSON.parse((r.text.match(/\{[\s\S]*\}/)||["{}"])[0]),m=Math.max(0,Math.min(s.m,Math.round(+j.marks||0)));
+  $("mk"+i).value=m;var b=$("fb"+i);b.classList.remove("hid");b.textContent=j.feedback||"Checked.";btn.textContent="Checked";result()
+ }).catch(function(){btn.disabled=false;btn.textContent="Not available. Mark it yourself"})}
+
+document.addEventListener("click",function(e){var el;
+ if(el=e.target.closest("[data-go]")){var v=el.dataset.go;if(v==="home")toHome();else if(v==="chapters")go("Chapters");else if(v==="tests")pageTests();else if(KINDS[v])pageList(v)}
+ else if(el=e.target.closest("[data-fn]")){el.dataset.fn==="tests"?pageTests(el.dataset.s):pageList(el.dataset.fn,el.dataset.s)}
+ else if(el=e.target.closest("[data-t]")){var k=el.dataset.t;(U.paid||{})[k]?startTest(k):pay(k)}
+ else if(el=e.target.closest("[data-ck]"))check(+el.dataset.ck,el);
+ else if(e.target.closest("#lo")){U=null;try{localStorage.removeItem("ps_user")}catch(x){}viewLogin()}
+ else if(e.target.closest("#sb"))submitTest()});
+document.addEventListener("change",function(e){var t=e.target;
+ if(t.type==="radio"&&t.name&&t.name[0]==="m"){var N=TQ.mcq.length,n=document.querySelectorAll("#vPage input[type=radio]:checked").length;
+  document.querySelectorAll('input[name="'+t.name+'"]').forEach(function(r){r.parentNode.classList.toggle("sel",r.checked)});
+  $("ans").textContent=n+" of "+N+" answered";$("pbar").style.width=n/N*100+"%"}
+ else if(t.type==="file"&&/^f\d+$/.test(t.id)){var i=+t.id.slice(1),f=t.files[0];FILES[i]=f;$("pv"+i).innerHTML=f?'<img alt="Your answer">':"";if(f)$("pv"+i).firstChild.src=URL.createObjectURL(f)}
+ else if(t.dataset&&t.dataset.m)result()});
+/* ---- profile, theme, Plus (49), help desk ---- */
+var SUPPORT={email:"",wa:""}; // add your support email or WhatsApp number (with country code) to show contact links
+QUOTES.push(
+ ["गलतियाँ सीखने का हिस्सा हैं, हार नहीं।","Mistakes are part of learning, not defeat."],
+ ["आज की मेहनत कल का आत्मविश्वास बनेगी।","Today’s effort becomes tomorrow’s confidence."],
+ ["रोज़ थोड़ा पढ़ो, परीक्षा के दिन हल्के रहो।","Study a little every day and stay calm on exam day."],
+ ["सवाल हल करने से डर कम होता है।","Solving questions is the cure for exam fear."],
+ ["जो ठान लिया, वो कर दिखाओ।","Decide it, then show it."],
+ ["सफलता उन्हें मिलती है जो टिके रहते हैं।","Success belongs to those who keep going."]);
+var ROUTES={profile:pageProfile,upgrade:pageUpgrade,help:pageHelp,ai:pageAI,mentor:pageMentor,live:pageLive};
+var LIVE=[{t:"Maths: Quadratic Equations revision",w:"Sunday, 6:00 PM",l:""},{t:"Science: Electricity doubt class",w:"Wednesday, 7:00 PM",l:""},{t:"Social Science: Nationalism in India",w:"Friday, 6:30 PM",l:""}];
+var FAQ=[["How do I unlock a test?","Open Tests and Rank, pick a subject and tap Unlock for ₹10. After that the test is yours to retake."],
+ ["How is my rank calculated?","Your score percentage is compared with other students in your class. Higher percentage means a better rank."],
+ ["What do I get with Compass Plus?","For ₹49 you unlock the AI Doubt Solver, Personal Mentor requests, Live Classes and priority help desk replies."],
+ ["How do I change my subjects or exam year?","Open your profile, change the details and tap Save changes."],
+ ["My payment failed. What should I do?","Send us a message below with the topic Payment and we will check it for you."]];
+
+function avHtml(){return U.photo&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(U.photo)?'<img src="'+U.photo+'" alt="">':'<span>'+esc((U.name||"?").trim().slice(0,1).toUpperCase())+'</span>'}
+function applyTheme(){var t=U&&U.theme,r=document.documentElement;if(t==="light"||t==="dark")r.setAttribute("data-theme",t);else r.removeAttribute("data-theme")}
+function pickQuote(){var l=-1,n=0;try{l=+(localStorage.getItem("ps_q")||-1)}catch(e){}do{n=Math.floor(Math.random()*QUOTES.length)}while(n===l&&QUOTES.length>1);try{localStorage.setItem("ps_q",n)}catch(e){}return n}
+function opts(a,sel){return a.map(function(x){return'<option'+(String(x)===String(sel)?' selected':'')+'>'+esc(x)+'</option>'}).join("")}
+function page(h){$("vPage").innerHTML=h;go("Page");rev($("vPage"))}
+
+function toHome(){go("Home");applyTheme();$("who").textContent="Hi, "+U.name;$("avb").innerHTML=avHtml();
+ qi=pickQuote();showQ();
+ $("plusbar").innerHTML=U.plus?'':'<div class="pbn"><div><b>Compass Plus · ₹49</b><br><small>AI doubt solver, personal mentor and live classes</small></div><button class="pbtn" data-go="upgrade">Upgrade</button></div>';
+ var L=U.plus?"":"lock",t=[["chapters","📊","Chapter Analysis","Most repeated chapters and questions",""]].concat(Object.keys(KINDS).map(function(k){return[k,KINDS[k].g,KINDS[k].t,KINDS[k].d,""]})).concat([["tests","🏆","Tests and Rank","Predicted questions with solutions","pay"],["ai","🤖","AI Doubt Solver","Ask any doubt, get steps",L],["mentor","🎓","Personal Mentor","One-to-one guidance",L],["live","🎥","Live Classes","Join live revision sessions",L],["progress","📈","My Progress","Scores, average and trend",""]]);
+ $("grid").innerHTML=t.map(function(x,i){return'<button class="tile rv '+x[4]+'" data-go="'+x[0]+'" style="--d:'+i*60+'ms"><i>'+x[1]+'</i><b>'+x[2]+'</b><span>'+x[3]+'</span></button>'}).join("");rev($("vHome"))}
+
+function payModal(title,text,amt,cb){var o=document.createElement("div");o.className="ov";
+ o.innerHTML='<div class="modal"><h3 class="mh">'+esc(title)+'</h3><p style="margin:0 0 14px">'+esc(text)+'</p><button class="btn" id="py2">Pay '+esc(amt)+' (demo)</button><button class="btn o" id="pcx" style="color:var(--ink);border-color:var(--line)">Cancel</button><p style="font-size:12px;color:var(--mute);margin:0">Demo only: nothing is charged. A real UPI payment needs a payment gateway such as Razorpay.</p></div>';
+ document.body.appendChild(o);o.querySelector("#pcx").onclick=function(){o.remove()};o.querySelector("#py2").onclick=function(){o.remove();cb()}}
+function pay(key){payModal("Unlock this test","Pay ₹10 to get the predicted questions with full solutions and your class rank.","₹10",function(){U.paid=U.paid||{};U.paid[key]=true;save();startTest(key)})}
+
+/* profile */
+function pageProfile(){
+ page(bar("My Profile")+'<div class="pg"><div class="pcard rv"><label class="avatar" title="Change photo">'+avHtml()+'<input type="file" accept="image/*" id="pf" hidden><em>Change</em></label><div><h2 style="margin:0">'+esc(U.name)+'</h2><div class="s" style="margin:2px 0 8px">@'+esc(U.username)+'</div><span class="badge '+(U.plus?'on':'')+'">'+(U.plus?'Plus member':'Free plan')+'</span></div></div>'
+ +'<h3 class="sh">Your details</h3><div class="panel rv"><label class="lab" for="en">Name</label><input class="fld" id="en" value="'+esc(U.name)+'"><label class="lab">Username</label><input class="fld" value="'+esc(U.username)+'" disabled><label class="lab" for="ed">Date of birth</label><input class="fld" type="date" id="ed" value="'+esc(U.dob||"")+'"><label class="lab">Class</label><input class="fld" value="Class '+esc(U.cls)+' (UP Board)" disabled><label class="lab" for="ey">Board exam year</label><select class="fld" id="ey">'+opts([2027,2028,2029,2030],U.year)+'</select><label class="lab">Logged in with</label><input class="fld" value="'+esc(U.via)+'" disabled><span class="lab">Additional subjects</span><div class="sc" id="es">'+EXTRA.map(function(s){return'<button type="button" aria-pressed="'+((U.subs||[]).indexOf(s)>-1)+'">'+s+'</button>'}).join("")+'</div><div class="msg" id="em"></div><button class="btn" id="esv">Save changes</button></div>'
+ +'<h3 class="sh">App theme</h3><div class="seg rv">'+[["auto","Auto"],["light","Light"],["dark","Dark"]].map(function(x){return'<button data-th="'+x[0]+'" aria-pressed="'+((U.theme||"auto")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>'
+ +'<h3 class="sh">Plan</h3><div class="panel rv">'+(U.plus?'<b>You are on Compass Plus.</b><p class="s" style="margin:6px 0 0">AI Doubt Solver, Personal Mentor, Live Classes and priority help are unlocked.</p>':'<b>Free plan</b><p class="s" style="margin:6px 0 12px">Upgrade for ₹49 to unlock the AI Doubt Solver, Personal Mentor and Live Classes.</p><button class="btn" data-go="upgrade">See Plus features</button>')+'</div>'
+ +'<h3 class="sh">Support</h3><button class="btn o2" data-go="help">Help desk</button><button class="btn o2" data-lo="1">Log out</button></div>')}
+function setPhoto(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=Math.min(im.width,im.height),S=200;c.width=c.height=S;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,S,S);U.photo=c.toDataURL("image/jpeg",.8);save();pageProfile()};im.src=r.result};r.readAsDataURL(f)}
+function saveProfile(){var n=$("en").value.trim(),d=$("ed").value,yb=d?+d.slice(0,4):0,m=$("em");m.className="msg";
+ if(n.length<2){m.textContent="Enter your name.";return}if(d&&(yb<1995||yb>2018)){m.textContent="Enter a valid date of birth.";return}
+ U.name=n;U.dob=d;U.year=$("ey").value;U.subs=[].filter.call(document.querySelectorAll("#es button"),function(b){return b.getAttribute("aria-pressed")==="true"}).map(function(b){return b.textContent});
+ save();m.className="msg ok";m.textContent="Saved"}
+
+/* Plus */
+function pageUpgrade(){
+ var f=[["🤖","AI Doubt Solver","Ask any question and get step-by-step help"],["🎓","Personal Mentor","Request one-to-one guidance for your subjects"],["🎥","Live Classes","Join live revision and doubt sessions"],["⭐","Priority help","Faster replies from the help desk"],["➕","More to come","New features reach Plus members first"]];
+ page(bar("Compass Plus")+'<div class="pg"><div class="plus rv"><h2>Compass Plus</h2><div class="price"><b>₹49</b></div><ul class="feat">'+f.map(function(x){return'<li><i>'+x[0]+'</i><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></li>'}).join("")+'</ul>'+(U.plus?'<span class="badge on">You are a Plus member</span>':'<button class="btn" id="up">Upgrade for ₹49</button>')+'<p class="fine">Demo payment: nothing is charged.</p></div></div>')}
+
+/* AI doubt solver */
+var CHAT=[];
+function bub(r,t){var d=document.createElement("div");d.className="bub "+r;d.textContent=t;$("chat").appendChild(d);d.scrollIntoView({block:"nearest"});return d}
+function pageAI(){if(!U.plus)return pageUpgrade();
+ page(bar("AI Doubt Solver")+'<div class="pg"><p class="s">Ask a doubt from Maths, Science or Social Science. Write in Hindi or English.</p><div class="chat" id="chat"></div><div class="cin"><input class="fld" id="aq" placeholder="Type your doubt here" autocomplete="off"><button class="pbtn" id="as">Ask</button></div></div>');
+ if(!CHAT.length)bub("ai","Hi "+U.name+"! Tell me the question you are stuck on and I will explain it step by step.");else CHAT.forEach(function(m){bub(m.r,m.t)})}
+function ask(){var q=$("aq").value.trim();if(!q)return;$("aq").value="";CHAT.push({r:"me",t:q});bub("me",q);var w=bub("ai","");w.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+ if(!SM){w.textContent="The AI helper is not connected in this preview. In the live app it will answer through Claude on your server.";return}
+ var hist=CHAT.slice(-8).map(function(m){return(m.r==="me"?"Student: ":"Tutor: ")+m.t}).join("\n");
+ SM("You are a friendly, patient tutor for UP Board Class 10 students (Maths, Science, Social Science). Explain step by step in simple language, in the same language the student uses (Hindi or English). Keep answers short and clear. Only help with studying.\n\nConversation:\n"+hist+"\nTutor:").then(function(r){var a=(r.text||"").trim();w.textContent=a;CHAT.push({r:"ai",t:a})}).catch(function(){w.textContent="Sorry, I could not answer right now. Please try again."})}
+
+/* mentor */
+function pageMentor(ok){if(!U.plus)return pageUpgrade();var rq=U.mentor||[];
+ page(bar("Personal Mentor")+'<div class="pg"><h2>Request a mentor</h2><p class="s">Tell us what you need help with. A mentor will contact you (demo: no real mentors are connected yet).</p>'+(ok===true?'<div class="ok-box">Request sent. A mentor will contact you soon.</div>':'')+'<div class="panel"><label class="lab" for="mnS">Subject</label><select class="fld" id="mnS">'+opts(uSubs())+'</select><label class="lab" for="mnT">What do you need help with?</label><textarea class="fld" id="mnT" rows="3" maxlength="300" placeholder="e.g. I find Trigonometry difficult"></textarea><label class="lab" for="mnW">Preferred time</label><select class="fld" id="mnW">'+opts(["Weekday evening","Weekend morning","Weekend evening"])+'</select><div class="msg" id="mnM"></div><button class="btn" id="mnR">Send request</button></div>'+(rq.length?'<h3 class="sh">Your requests</h3><div class="panel">'+rq.map(function(r){return'<div class="tk"><div><b>'+esc(r.s)+'</b><br><small>'+esc(r.t)+'</small></div><small>'+esc(r.w)+'<br>Requested</small></div>'}).join("")+'</div>':'')+'</div>')}
+function reqMentor(){var t=$("mnT").value.trim();if(t.length<5){$("mnM").textContent="Write a few words about what you need.";return}
+ U.mentor=U.mentor||[];U.mentor.unshift({s:$("mnS").value,t:t,w:$("mnW").value});U.mentor=U.mentor.slice(0,10);save();pageMentor(true)}
+
+/* live classes */
+function pageLive(){if(!U.plus)return pageUpgrade();
+ page(bar("Live Classes")+'<div class="pg"><h2>Live classes</h2><p class="s">Join live revision and doubt sessions with teachers. This is a sample schedule.</p>'+LIVE.map(function(c,i){var on=(U.remind||{})[i];return'<div class="item rv" style="--d:'+i*70+'ms"><span class="th">🎥</span><div><b>'+esc(c.t)+'</b><small>'+esc(c.w)+' · Sample</small></div>'+(/^https:\/\//.test(c.l)?'<a class="pbtn go" target="_blank" rel="noopener" href="'+esc(c.l)+'">Join</a>':'<button class="chip go" data-rm="'+i+'" aria-pressed="'+!!on+'">'+(on?'Reminder on':'Remind me')+'</button>')+'</div>'}).join("")+'</div>')}
+
+/* help desk */
+function pageHelp(id){var tk=U.tickets||[];
+ page(bar("Help Desk")+'<div class="pg"><h2>How can we help?</h2><p class="s">Find a quick answer, or send us a message.</p>'+FAQ.map(function(x){return'<details class="faq"><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'}).join("")
+ +'<h3 class="sh">Send us a message'+(U.plus?' · Priority':'')+'</h3>'+(id?'<div class="ok-box">Message sent. Your ticket number is <b>'+esc(id)+'</b>. We will reply on your login (demo).</div>':'')+'<div class="panel"><label class="lab" for="tkT">Topic</label><select class="fld" id="tkT">'+opts(["Payment","Tests and ranks","Login or profile","Notes, papers or videos","Other"])+'</select><label class="lab" for="tkM">Your message</label><textarea class="fld" id="tkM" rows="4" maxlength="500" placeholder="Tell us what went wrong"></textarea><div class="msg" id="tkE"></div><button class="btn" id="tkS">Send message</button>'
+ +(SUPPORT.email?'<p class="s" style="margin:0">Email: <a href="mailto:'+esc(SUPPORT.email)+'">'+esc(SUPPORT.email)+'</a></p>':'')+(/^\d{8,15}$/.test(SUPPORT.wa)?'<p class="s" style="margin:6px 0 0"><a href="https://wa.me/'+SUPPORT.wa+'" target="_blank" rel="noopener">Chat on WhatsApp</a></p>':'')+'</div>'
+ +(tk.length?'<h3 class="sh">Your tickets</h3><div class="panel">'+tk.map(function(x){return'<div class="tk"><div><b>'+esc(x.id)+' · '+esc(x.topic)+'</b><br><small>'+esc(x.msg.slice(0,70))+'</small></div><small>'+(x.plus?'Priority<br>':'')+'Open</small></div>'}).join("")+'</div>':'')+'</div>')}
+function sendTicket(){var m=$("tkM").value.trim();if(m.length<8){$("tkE").textContent="Please describe your problem in a few words.";return}
+ var id="PS-"+Math.floor(1000+Math.random()*9000);U.tickets=U.tickets||[];U.tickets.unshift({id:id,topic:$("tkT").value,msg:m,plus:!!U.plus});U.tickets=U.tickets.slice(0,10);save();pageHelp(id)}
+
+document.addEventListener("click",function(e){var t=e.target,el;
+ if(el=t.closest("[data-go]")){if(ROUTES[el.dataset.go])ROUTES[el.dataset.go]();return}
+ if(t.closest("[data-lo]")){U=null;try{localStorage.removeItem("ps_user")}catch(x){}applyTheme();viewLogin();return}
+ if(el=t.closest("#es button")){el.setAttribute("aria-pressed",el.getAttribute("aria-pressed")!=="true");return}
+ if(el=t.closest("[data-th]")){U.theme=el.dataset.th;save();applyTheme();document.querySelectorAll("[data-th]").forEach(function(b){b.setAttribute("aria-pressed",b===el)});return}
+ if(el=t.closest("[data-rm]")){U.remind=U.remind||{};var k=el.dataset.rm;U.remind[k]=!U.remind[k];save();el.setAttribute("aria-pressed",!!U.remind[k]);el.textContent=U.remind[k]?"Reminder on":"Remind me";return}
+ if(t.closest("#esv"))saveProfile();
+ else if(t.closest("#up"))buyPlus();
+ else if(t.closest("#as"))ask();
+ else if(t.closest("#mnR"))reqMentor();
+ else if(t.closest("#tkS"))sendTicket()});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="aq")ask()});
+document.addEventListener("change",function(e){if(e.target.id==="pf"&&e.target.files[0])setPhoto(e.target.files[0])});
+applyTheme();
+/* ---- Compass Plus: monthly and yearly plans ---- */
+var PLANS={monthly:{n:"Monthly",p:49,per:"month",d:30,note:"Cancel anytime"},yearly:{n:"Yearly",p:399,per:"year",d:365,note:"Save 32%"}}; // change prices here
+var SEL="yearly";
+FAQ[2]=["What do I get with Compass Plus?","For ₹49 a month or ₹399 a year you unlock the AI Doubt Solver, Personal Mentor requests, Live Classes and priority help desk replies."];
+function fmt(t){return new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function expire(){if(U&&U.plus&&U.plusEnd&&Date.now()>U.plusEnd){U.plus=false;save()}}
+function upLabel(){return(U.plus?"Renew":"Upgrade")+" for ₹"+PLANS[SEL].p+" / "+PLANS[SEL].per}
+function planName(){return PLANS[U.plus]?PLANS[U.plus].n:"Plus"}
+function buyPlus(){var x=PLANS[SEL];payModal("Compass Plus · "+x.n,"Pay ₹"+x.p+" to unlock the AI Doubt Solver, Personal Mentor and Live Classes for one "+x.per+".","₹"+x.p,function(){U.plus=SEL;U.plusEnd=Math.max(Date.now(),U.plusEnd||0)+x.d*864e5;save();pageUpgrade()})}
+
+function toHome(){expire();go("Home");applyTheme();$("who").textContent="Hi, "+U.name;$("avb").innerHTML=avHtml();$("upp").classList.toggle("hid",!!U.plus);
+ qi=pickQuote();showQ();
+ $("plusbar").innerHTML=U.plus?'':'<div class="pbn"><div><b>Compass Plus</b><br><small>From ₹49 a month · AI doubt solver, personal mentor, live classes</small></div><button class="pbtn" data-go="upgrade">Upgrade</button></div>';
+ var L=U.plus?"":"lock",t=[["chapters","📊","Chapter Analysis","Most repeated chapters and questions",""]].concat(Object.keys(KINDS).map(function(k){return[k,KINDS[k].g,KINDS[k].t,KINDS[k].d,""]})).concat([["tests","🏆","Tests and Rank","Predicted questions with solutions","pay"],["ai","🤖","AI Doubt Solver","Ask any doubt, get steps",L],["mentor","🎓","Personal Mentor","One-to-one guidance",L],["live","🎥","Live Classes","Join live revision sessions",L],["progress","📈","My Progress","Scores, average and trend",""]]);
+ $("grid").innerHTML=t.map(function(x,i){return'<button class="tile rv '+x[4]+'" data-go="'+x[0]+'" style="--d:'+i*60+'ms"><i>'+x[1]+'</i><b>'+x[2]+'</b><span>'+x[3]+'</span></button>'}).join("");rev($("vHome"))}
+
+function pageUpgrade(){expire();
+ var f=[["🤖","AI Doubt Solver","Ask any question and get step-by-step help"],["🎓","Personal Mentor","Request one-to-one guidance for your subjects"],["🎥","Live Classes","Join live revision and doubt sessions"],["⭐","Priority help","Faster replies from the help desk"],["➕","More to come","New features reach Plus members first"]];
+ page(bar("Compass Plus")+'<div class="pg">'+(U.plus?'<div class="ok-box">You are on Compass Plus ('+esc(planName())+')'+(U.plusEnd?', valid till '+fmt(U.plusEnd):'')+'. You can renew or switch below.</div>':'')
+ +'<div class="plus rv"><h2>Compass Plus</h2><p class="fine" style="margin:4px 0 16px">Everything you need to reach the top</p><div class="plans">'+Object.keys(PLANS).map(function(k){var x=PLANS[k];return'<button class="plan" data-plan="'+k+'" aria-pressed="'+(k===SEL)+'">'+(k==="yearly"?'<span class="best">Best value</span>':'')+'<span>'+x.n+'</span><b>₹'+x.p+'</b><small>per '+x.per+'</small><em>'+(k==="yearly"?"Just ₹"+Math.round(x.p/12)+" a month · "+x.note:x.note)+'</em></button>'}).join("")+'</div>'
+ +'<ul class="feat">'+f.map(function(x){return'<li><i>'+x[0]+'</i><div><b>'+x[1]+'</b><small>'+x[2]+'</small></div></li>'}).join("")+'</ul><button class="btn" id="up">'+upLabel()+'</button><p class="fine">Demo payment: nothing is charged.</p></div></div>')}
+
+function pageProfile(){expire();
+ page(bar("My Profile")+'<div class="pg"><div class="pcard rv"><label class="avatar" title="Change photo">'+avHtml()+'<input type="file" accept="image/*" id="pf" hidden><em>Change</em></label><div><h2 style="margin:0">'+esc(U.name)+'</h2><div class="s" style="margin:2px 0 8px">@'+esc(U.username)+'</div><span class="badge '+(U.plus?'on':'')+'">'+(U.plus?'Plus · '+planName():'Free plan')+'</span></div></div>'
+ +'<h3 class="sh">Compass Plus</h3><div class="panel rv">'+(U.plus?'<b>You are on Compass Plus ('+esc(planName())+')</b><p class="s" style="margin:6px 0 12px">'+(U.plusEnd?'Valid till '+fmt(U.plusEnd)+'. ':'')+'AI Doubt Solver, Personal Mentor, Live Classes and priority help are unlocked.</p><button class="btn o2" data-go="upgrade">Renew or switch plan</button>':'<b>Upgrade your preparation</b><p class="s" style="margin:6px 0 12px">AI Doubt Solver, Personal Mentor and Live Classes. ₹49 a month or ₹399 a year.</p><button class="btn" data-go="upgrade">See plans</button>')+'</div>'
+ +'<h3 class="sh">Your details</h3><div class="panel rv"><label class="lab" for="en">Name</label><input class="fld" id="en" value="'+esc(U.name)+'"><label class="lab">Username</label><input class="fld" value="'+esc(U.username)+'" disabled><label class="lab" for="ed">Date of birth</label><input class="fld" type="date" id="ed" value="'+esc(U.dob||"")+'"><label class="lab">Class</label><input class="fld" value="Class '+esc(U.cls)+' (UP Board)" disabled><label class="lab" for="ey">Board exam year</label><select class="fld" id="ey">'+opts([2027,2028,2029,2030],U.year)+'</select><label class="lab">Logged in with</label><input class="fld" value="'+esc(U.via)+'" disabled><span class="lab">Additional subjects</span><div class="sc" id="es">'+EXTRA.map(function(s){return'<button type="button" aria-pressed="'+((U.subs||[]).indexOf(s)>-1)+'">'+s+'</button>'}).join("")+'</div><div class="msg" id="em"></div><button class="btn" id="esv">Save changes</button></div>'
+ +'<h3 class="sh">App theme</h3><div class="seg rv">'+[["auto","Auto"],["light","Light"],["dark","Dark"]].map(function(x){return'<button data-th="'+x[0]+'" aria-pressed="'+((U.theme||"auto")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>'
+ +'<h3 class="sh">Support</h3><button class="btn o2" data-go="help">Help desk</button><button class="btn o2" data-lo="1">Log out</button></div>')}
+
+document.addEventListener("click",function(e){var el=e.target.closest("[data-plan]");if(!el)return;SEL=el.dataset.plan;document.querySelectorAll("[data-plan]").forEach(function(b){b.setAttribute("aria-pressed",b===el)});$("up").textContent=upLabel()});
+expire();/* ---- additions found on similar sites: streak, countdown, timer, progress, reviews ---- */
+var LASTSIG="",CUR=null,RATE=0,TM=null,ONSCORE=function(){};
+var RV={ // demo storage; real-mode.js replaces this with server calls
+ list:function(cb){var a=[];try{a=JSON.parse(localStorage.getItem("ps_reviews")||"[]")}catch(e){}cb(a)},
+ add:function(r,cb){var a=[];try{a=JSON.parse(localStorage.getItem("ps_reviews")||"[]")}catch(e){}a.unshift({r:r.r,t:r.t,n:(U.name||"Student").split(" ")[0],at:Date.now()});try{localStorage.setItem("ps_reviews",JSON.stringify(a.slice(0,50)))}catch(e){}cb()}};
+
+function stars(n){var s="";for(var i=1;i<=5;i++)s+='<span class="st'+(i<=n?' on':'')+'">★</span>';return s}
+function renderReviews(ok){RATE=0;RV.list(function(a){var avg=a.length?a.reduce(function(s,r){return s+r.r},0)/a.length:0;
+ $("rvw").innerHTML='<div class="orn"><i></i></div><h2 class="rvh">What students say</h2><div class="rsum"><b>'+(a.length?avg.toFixed(1):"–")+'</b><div>'+stars(Math.round(avg))+'<small>'+a.length+' review'+(a.length===1?'':'s')+'</small></div></div>'
+ +'<div class="rform">'+(ok?'<div class="ok-box">Thank you for your review!</div>':'')+'<div class="rin" role="group" aria-label="Your rating">'+[1,2,3,4,5].map(function(i){return'<button type="button" class="rs" data-r="'+i+'" aria-label="'+i+' star">★</button>'}).join("")+'</div><textarea class="fld" id="rtx" rows="3" maxlength="300" placeholder="Share your experience with Compass"></textarea><div class="msg" id="rmg"></div><button class="btn" id="rsb">Post review</button></div>'
+ +(a.length?a.slice(0,20).map(function(r){return'<div class="rc"><div class="rh"><span class="rav">'+esc((r.n||"S").slice(0,1).toUpperCase())+'</span><div><b>'+esc(r.n||"Student")+'</b><br>'+stars(r.r)+'</div><small>'+fmt(r.at)+'</small></div><p>'+esc(r.t)+'</p></div>'}).join(""):'<p class="empty" style="text-align:center">No reviews yet. Be the first to share yours.</p>')})}
+
+function day(t){var d=new Date(t||Date.now());return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function tickStreak(){var td=day();if(U.last===td)return;U.streak=U.last===day(Date.now()-864e5)?(U.streak||0)+1:1;U.last=td;U.best=Math.max(U.best||0,U.streak);save()}
+function renderDash(){var d=U.examDate?Math.ceil((new Date(U.examDate+"T00:00:00")-new Date().setHours(0,0,0,0))/864e5):null;
+ $("dash").innerHTML='<div class="dash"><div class="dc rv"><span class="dn">🔥 '+(U.streak||1)+'</span><small>day streak</small></div><div class="dc rv">'+(d===null?'<span class="dn">📅</span><small>Set your exam start date</small><input type="date" id="xd" class="xd" aria-label="Exam start date">':'<span class="dn">'+(d>0?d:(d===0?'Today':'Done'))+'</span><small>'+(d>0?'days to your board exams':(d===0?'Best of luck!':'exams have started'))+'</small><button class="lk" data-xc="1">change date</button>')+'</div></div>';rev($("dash"))}
+var _th=toHome;toHome=function(){_th();tickStreak();renderDash();renderReviews()};
+
+var _st=startTest;startTest=function(k){_st(k);TQ.key=k;LASTSIG="";CUR=null;clearInterval(TM);var secs=(TQ.mins||30)*60,p=$("vPage").querySelector(".prog");if(!p)return;
+ p.insertAdjacentHTML("beforeend",'<span class="tmr" id="tmr"></span>');
+ function tick(){var el=$("tmr");if(!el){clearInterval(TM);return}var m=Math.floor(secs/60),s=secs%60;el.textContent="⏱ "+m+":"+(s<10?"0":"")+s;el.classList.toggle("low",secs<=60);if(secs<=0){clearInterval(TM);var b=$("sb");if(b&&!b.classList.contains("hid"))submitTest()}secs--}
+ tick();TM=setInterval(tick,1000)};
+function calc(){var T=TQ,tot=T.mcq.length,got=T.mc||0;T.sub.forEach(function(s,i){tot+=s.m;var k=$("mk"+i);if(k)got+=+k.value});return{got:got,tot:tot,pct:Math.round(got/tot*100)}}
+var _sb=submitTest;submitTest=function(){clearInterval(TM);_sb();var c=calc();U.hist=U.hist||[];CUR={k:TQ.title,got:c.got,tot:c.tot,pct:c.pct,t:Date.now()};U.hist.unshift(CUR);U.hist=U.hist.slice(0,30);save()};
+var _rs=result;result=function(){_rs();var c=calc(),sig=c.got+"/"+c.tot;
+ if(CUR){CUR.got=c.got;CUR.tot=c.tot;CUR.pct=c.pct;save()}
+ if(sig!==LASTSIG){LASTSIG=sig;ONSCORE(c,TQ)}
+ if(window.RANKINFO&&RANKINFO.k===TQ.title){var sc=$("res").querySelector(".score");if(sc)sc.innerHTML='<span>Your score</span><b>'+c.got+' / '+c.tot+'</b>'+c.pct+'% · Rank '+RANKINFO.rank+' of '+RANKINFO.total+' in Class '+esc(U.cls)+'<br><small>Ranked among real students in your class.</small>';
+  var lb=$("res").querySelector(".lb");if(lb&&RANKINFO.top)lb.innerHTML=RANKINFO.top.map(function(r,i){return'<tr class="'+(r.me?'me':'')+'"><td>#'+(i+1)+'</td><td>'+esc(r.n)+(r.me?' (you)':'')+'</td><td>'+r.p+'%</td></tr>'}).join("")}};
+
+function pageProgress(){var h=U.hist||[],n=h.length,avg=n?Math.round(h.reduce(function(s,x){return s+x.pct},0)/n):0,best=n?Math.max.apply(null,h.map(function(x){return x.pct})):0;
+ page(bar("My Progress")+'<div class="pg"><h2>Your progress</h2><div class="dash"><div class="dc"><span class="dn">'+n+'</span><small>tests taken</small></div><div class="dc"><span class="dn">'+avg+'%</span><small>average score</small></div><div class="dc"><span class="dn">'+best+'%</span><small>best score</small></div></div>'
+ +(n?'<h3 class="sh">Recent scores</h3><div class="panel"><div class="bars">'+h.slice(0,10).reverse().map(function(x){return'<div class="bc" style="--h:'+x.pct+'%"><i></i><small>'+x.pct+'</small></div>'}).join("")+'</div></div><h3 class="sh">All attempts</h3><div class="panel">'+h.map(function(x){return'<div class="tk"><div><b>'+esc(x.k)+'</b><br><small>'+fmt(x.t)+'</small></div><b>'+x.got+'/'+x.tot+' · '+x.pct+'%</b></div>'}).join("")+'</div>':'<div class="panel"><p class="empty">Take a test to see your scores and trend here.</p></div>')+'</div>')}
+ROUTES.progress=pageProgress;
+
+document.addEventListener("click",function(e){var t=e.target,el;
+ if(el=t.closest(".rs")){RATE=+el.dataset.r;document.querySelectorAll(".rs").forEach(function(b){b.classList.toggle("on",+b.dataset.r<=RATE)});return}
+ if(t.closest("#rsb")){var tx=$("rtx").value.trim(),m=$("rmg");if(!RATE){m.textContent="Tap the stars to rate.";return}if(tx.length<5){m.textContent="Write a few words about your experience.";return}RV.add({r:RATE,t:tx},function(){renderReviews(true)});return}
+ if(t.closest("[data-xc]")){U.examDate="";save();renderDash()}});
+document.addEventListener("change",function(e){if(e.target.id==="xd"&&e.target.value){U.examDate=e.target.value;save();renderDash()}});
+/* ---- policies, refunds, flashcards, NCERT, structured dashboard ---- */
+var BIZ={name:"[your business name]",email:"[your support email]",city:"[your city]"}; // fill these in before launch
+var POL={"privacy": {"t": "Privacy Policy", "s": [["Who we are", "Compass (“we”, “us”) is operated by {{name}}. This policy explains what information we collect from students and parents who use Compass, why we collect it, and the choices you have. You can contact us at {{email}}."], ["Information we collect", "Account details: your name, username, date of birth, class, board exam year, chosen subjects, an optional profile photo, and the email address or mobile number you log in with (or your Google account name and email). Activity: test answers, scores and ranks, study streaks, flashcard progress, reviews and help-desk messages. Payments: payments are handled by Razorpay. We receive the order and payment reference and the amount, but we never see or store your card, UPI PIN or bank details. If you pay by UPI directly, we see the amount, the payment note and the UTR reference number you type in, but never your UPI PIN. Device data: we use your browser’s local storage to keep you signed in and to remember settings."], ["Why we use it", "To run your account and show the right content, to unlock paid features, to calculate scores and class ranks, to answer help requests and process refunds, and to keep Compass safe and working properly."], ["Students under 18", "Compass is made for school students, many of whom are under 18. If you are under 18, please use Compass with the knowledge and consent of a parent or guardian. A parent or guardian can contact us at {{email}} to see, correct or delete a child’s information. We do not sell personal information."], ["Who we share it with", "Only with the service providers that help us run Compass: Google Firebase (login and database), Razorpay (payments) and our hosting provider. If you use the AI Doubt Solver, the question you type is sent to an AI service to produce an answer, so please do not type personal details into it. Other students see only your username, score and rank on leaderboards, and your first name with your review in the reviews section. We may disclose information if the law requires it."], ["How long we keep it", "We keep your information while your account is active. If you ask us to delete your account, we delete your profile, scores and reviews, except records we must keep by law, such as payment records."], ["Your choices", "You can edit your details in Profile at any time. To delete your account or data, email {{email}}."], ["Security", "Information is sent over HTTPS and stored with Firebase. No system is perfectly secure, so please keep your login private."], ["Changes", "We may update this policy from time to time. The date at the top shows when it last changed."]]}, "terms": {"t": "Terms of Service", "s": [["Using Compass", "By creating an account you agree to these terms. Compass is a study aid for school students. If you are under 18, a parent or guardian should agree to these terms with you."], ["Our content", "Chapter analysis, repeated-question lists and predicted tests are based on patterns in past board papers. They show what is likely, not what is certain. We do not guarantee any question, mark, rank or exam result, so please study the full syllabus. AI answers can contain mistakes, so check important answers with your textbook or teacher."], ["Accounts", "Give correct information, keep your password or OTP private and do not share your account. We may suspend accounts that break these terms."], ["Paid features", "Compass Plus is sold as a monthly or yearly pass, and each test can be unlocked for ₹10. Prices are shown in Indian rupees before you pay. You can pay online through Razorpay, or pay by UPI directly, in which case we confirm the payment by checking our UPI account. Features unlock after the payment is confirmed. Plans do not renew automatically. Refunds are covered by our Refund and Cancellation Policy."], ["Fair use", "Do not copy, resell or share paid content, cheat in tests, upload anything unlawful or offensive, or try to break or overload the service. Reviews and messages must be honest and respectful."], ["Your content", "You own what you upload, such as answer photos and your profile photo. You allow us to use it only to run Compass, for example to show your answer for checking."], ["Ownership", "Compass’s design, software and original content belong to {{name}}. NCERT textbooks and other third-party material belong to their owners."], ["Liability", "Compass is provided as it is. To the extent the law allows, we are not responsible for exam results or for losses from interruptions or errors. Nothing in these terms limits any right you have under Indian consumer law."], ["Changes and ending", "We may update these terms or stop a feature with reasonable notice. You can stop using Compass and ask us to delete your account at any time."], ["Law and contact", "These terms follow the laws of India. Disputes will be handled in the courts of {{city}}. Contact us at {{email}}."]]}, "refund": {"t": "Refund and Cancellation Policy", "s": [["Summary", "We want you to be happy with what you buy. This policy explains when you can get your money back."], ["Full refund cases", "You get a full refund if you were charged twice for the same item, if your payment was taken but the plan or test did not unlock within 24 hours, or if a technical fault on our side stops you from using what you bought and we cannot fix it."], ["Compass Plus (monthly and yearly)", "You can ask for a full refund within 7 days of buying a plan, as long as you have not yet requested a mentor session or joined a live class. After 7 days, plans are not refundable, but you keep access until the plan ends."], ["Tests (₹10)", "Tests are digital content that is available immediately, so a test cannot be refunded after it has been opened, except in the cases listed under Full refund cases."], ["How to ask", "Open Profile, then Payments and refunds, choose the payment and tap Request refund. You can also email {{email}} with your payment reference. We review requests within 3 working days."], ["How you get your money", "Approved refunds go back to the original payment method: through Razorpay for online payments, or as a UPI transfer to the account you paid from for UPI payments. Banks usually take 5 to 7 working days to show the money. Access to the refunded item ends when the refund is approved."], ["Cancelling", "Plans do not renew automatically, so there is nothing to cancel. Your plan simply ends on its end date."]]}};
+KINDS.ncert={t:"NCERT Solutions",g:"📘",d:"Chapter-wise exercise solutions"};
+var TL={chapters:["📊","Chapter Analysis","Most repeated chapters and questions"],notes:["📒","Short Notes","Quick revision"],videos:["▶","Lecture Videos","Learn at your own pace"],ncert:["📘","NCERT Solutions","Chapter-wise answers"],flash:["🗂","Flashcards","Formulas and key facts"],
+ papers:["📄","Sample Papers","Solved past papers"],model:["📝","Model Papers","Board-pattern practice"],tests:["🏆","Tests and Rank","Predicted questions · ₹10"],progress:["📈","My Progress","Scores and trend"],
+ ai:["🤖","AI Doubt Solver","Step-by-step help"],mentor:["🎓","Personal Mentor","One-to-one guidance"],live:["🎥","Live Classes","Join live sessions"]};
+var GROUPS=[["learn","Learn","Notes, videos and revision",["chapters","notes","videos","ncert","flash"]],["practice","Practice","Papers, tests and progress",["papers","model","tests","progress"]],["support","Get help","Guidance when you need it",["ai","mentor","live"]]];
+
+/* ---- NCERT section reuses the content list ---- */
+var _if=itemsFor;itemsFor=function(k,s){if(k==="ncert")return chaps(s).map(function(c){return"NCERT solutions: "+c});return _if(k,s)};
+var _pl=pageList;pageList=function(k,s){_pl(k,s);if(k==="ncert"){var p=$("vPage").querySelector(".s");if(p)p.insertAdjacentHTML("afterend",'<div class="ok-box">Official NCERT textbooks are free at <a href="https://ncert.nic.in/" target="_blank" rel="noopener">ncert.nic.in</a>. Chapter solutions are being added.</div>')}};
+
+/* ---- flashcards (spaced repetition) ---- */
+var CARDS={"Maths":[
+ ["Quadratic formula","x = (−b ± √(b² − 4ac)) / 2a"],
+ ["Nature of roots: discriminant D = b² − 4ac","D > 0: two distinct real roots. D = 0: two equal real roots. D < 0: no real roots."],
+ ["nth term of an AP","aₙ = a + (n − 1)d"],
+ ["Sum of the first n terms of an AP","Sₙ = n/2 [2a + (n − 1)d]"],
+ ["Distance between (x₁, y₁) and (x₂, y₂)","√[(x₂ − x₁)² + (y₂ − y₁)²]"],
+ ["Section formula (internal division in ratio m₁ : m₂)","((m₁x₂ + m₂x₁)/(m₁ + m₂), (m₁y₂ + m₂y₁)/(m₁ + m₂))"],
+ ["Identity linking sin and cos","sin²θ + cos²θ = 1"],
+ ["Identity linking tan and sec","1 + tan²θ = sec²θ"],
+ ["Euclid’s division lemma","a = bq + r, where 0 ≤ r < b"],
+ ["Curved surface area of a cylinder","2πrh"],
+ ["Volume of a cone","⅓πr²h"],
+ ["Probability of an event E","P(E) = number of favourable outcomes / total number of possible outcomes"],
+ ["Area of a sector with angle θ","(θ/360°) × πr²"]],
+"Science":[
+ ["Ohm’s law","V = IR (potential difference = current × resistance)"],
+ ["Electric power","P = VI = I²R = V²/R"],
+ ["Resistors in series and in parallel","Series: R = R₁ + R₂ + … Parallel: 1/R = 1/R₁ + 1/R₂ + …"],
+ ["Mirror formula","1/v + 1/u = 1/f"],
+ ["Lens formula and power of a lens","1/v − 1/u = 1/f. Power P = 1/f (f in metres), unit: dioptre (D)."],
+ ["Photosynthesis equation","6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂ (in sunlight, with chlorophyll)"],
+ ["pH scale","pH < 7 acidic, pH = 7 neutral, pH > 7 basic"],
+ ["Chemical formulas of baking soda and washing soda","Baking soda: NaHCO₃. Washing soda: Na₂CO₃·10H₂O."],
+ ["Chemical formula of plaster of Paris","CaSO₄·½H₂O"],
+ ["General formula of alkanes","CₙH₂ₙ₊₂"],
+ ["Mendel’s ratios in the F₂ generation","Monohybrid cross phenotypic ratio 3 : 1. Dihybrid cross 9 : 3 : 3 : 1."],
+ ["Laws of reflection","The angle of incidence equals the angle of reflection, and the incident ray, reflected ray and normal lie in the same plane."]],
+"Social Science":[
+ ["Who hosted the Congress of Vienna in 1815, and what was its aim?","Duke Metternich of Austria. The aim was to undo the changes made by Napoleon and restore the old monarchies of Europe."],
+ ["Who founded Young Italy?","Giuseppe Mazzini, in Marseilles in 1831."],
+ ["Which massacre in 1919 shocked India?","The Jallianwala Bagh massacre, Amritsar, on 13 April 1919."],
+ ["Which law did Gandhiji break at Dandi in 1930?","The salt law. The Dandi March began on 12 March 1930 and he made salt at Dandi on 6 April."],
+ ["When was the Quit India Movement launched?","In 1942."],
+ ["Which soil is best for growing cotton?","Black soil (regur)."],
+ ["Which is the most widespread soil in India?","Alluvial soil, formed by deposits left by rivers."],
+ ["Name the three lists in India’s federal system.","Union List, State List and Concurrent List."],
+ ["Name the three sectors of the economy.","Primary (agriculture), secondary (manufacturing) and tertiary (services)."],
+ ["On which day is National Consumer Day celebrated in India?","24 December."],
+ ["When are Kharif and Rabi crops sown?","Kharif: with the monsoon (June to July), e.g. rice and maize. Rabi: in winter (October to December), e.g. wheat and barley."]]};
+var BOXD=[0,1,3,7,14],FS=null;
+function fcState(sub){var f=U.fc||{},now=Date.now(),due=[],m=0;CARDS[sub].forEach(function(c,i){var s=f[sub+"|"+i]||{b:0,d:0};if(s.d<=now)due.push(i);if(s.b>=4)m++});return{due:due,mast:m,total:CARDS[sub].length}}
+function pageFlash(sub){sub=sub||"Maths";var st=fcState(sub);FS={sub:sub,q:st.due.slice()};
+ page(bar("Flashcards")+'<div class="pg"><h2>Flashcards</h2><p class="s">Flip, recall, then rate yourself. Cards you know come back less often.</p><div class="chips">'+Object.keys(CARDS).map(function(k){return'<button class="chip" data-ff="'+esc(k)+'" aria-pressed="'+(k===sub)+'">'+esc(k)+'</button>'}).join("")+'</div><div class="dash"><div class="dc"><span class="dn">'+st.due.length+'</span><small>due now</small></div><div class="dc"><span class="dn">'+st.mast+'</span><small>mastered</small></div><div class="dc"><span class="dn">'+st.total+'</span><small>cards in deck</small></div></div><div id="fcb"></div></div>');showCard();countUp($("vPage"))}
+function showCard(){var b=$("fcb");if(!FS.q.length){b.innerHTML='<div class="panel fcdone"><span class="big">🎉</span><b>All done for now</b><p class="s" style="margin:6px 0 0">Come back later for more cards.</p></div>';return}
+ var c=CARDS[FS.sub][FS.q[0]];b.innerHTML='<div class="fcw"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card"><div class="ff"><small>Question</small><p>'+esc(c[0])+'</p><em>Tap to flip</em></div><div class="ff fb"><small>Answer</small><p>'+esc(c[1])+'</p></div></div></div><div class="fcb hid" id="fca"><button class="btn o2" data-fr="0">Again</button><button class="btn" data-fr="1">Got it</button></div><p class="s" style="text-align:center">'+FS.q.length+' left in this round</p>'}
+function rateCard(ok){var id=FS.q.shift(),k=FS.sub+"|"+id;U.fc=U.fc||{};var s=U.fc[k]||{b:0,d:0};if(ok){s.b=Math.min(s.b+1,4);s.d=Date.now()+BOXD[s.b]*864e5}else{s.b=0;s.d=Date.now()+6e4;FS.q.push(id)}U.fc[k]=s;save();showCard()}
+function flipCard(){var f=$("fc");if(!f)return;f.classList.toggle("flip");$("fca").classList.toggle("hid",!f.classList.contains("flip"))}
+function dueAll(){var n=0;Object.keys(CARDS).forEach(function(k){n+=fcState(k).due.length});return n}
+
+/* ---- policies and consent ---- */
+function tok(t){return t.replace(/\{\{(\w+)\}\}/g,function(m,k){return BIZ[k]||m})}
+function legalLinks(){return'<div class="ll"><button type="button" data-go="privacy">Privacy Policy</button><button type="button" data-go="terms">Terms of Service</button><button type="button" data-go="refund">Refund Policy</button></div>'}
+function pageLegal(k){var P=POL[k];page('<div class="top"><button data-go="back">← Back</button><b>'+esc(P.t)+'</b><span></span></div><div class="pg legal"><h2>'+esc(P.t)+'</h2><p class="s">Last updated: 5 December 2026</p>'+P.s.map(function(x,i){return'<h3>'+(i+1)+'. '+esc(x[0])+'</h3><p>'+esc(tok(x[1]))+'</p>'}).join("")+legalLinks()+'</div>')}
+ROUTES.privacy=function(){pageLegal("privacy")};ROUTES.terms=function(){pageLegal("terms")};ROUTES.refund=function(){pageLegal("refund")};
+ROUTES.back=function(){if(U&&U.done)toHome();else if(U&&U.via)viewProfile();else viewLogin()};
+ROUTES.flash=pageFlash;ROUTES.orders=function(){pageOrders()};
+var _vl=viewLogin;viewLogin=function(){_vl();var c=document.querySelector("#vLogin .card");if(c)c.insertAdjacentHTML("beforeend",legalLinks())};
+var _vp=viewProfile;viewProfile=function(){_vp();var b=$("pgo");if(!b)return;
+ b.insertAdjacentHTML("beforebegin",'<label class="agree"><input type="checkbox" id="agr"><span>I agree to the <button type="button" class="lnk" data-go="terms">Terms</button> and <button type="button" class="lnk" data-go="privacy">Privacy Policy</button>, and a parent or guardian knows I use Compass.</span></label>');
+ var o=b.onclick;b.onclick=function(){if(!$("agr").checked){$("pm").textContent="Please tick the box to continue.";return}o()}};
+var _pp=pageProfile;pageProfile=function(){_pp();var h=document.querySelector('#vPage [data-go="help"]');if(h)h.insertAdjacentHTML("beforebegin",'<button class="btn o2" data-go="orders">Payments and refunds</button>');var p=document.querySelector("#vPage .pg");if(p)p.insertAdjacentHTML("beforeend",legalLinks())};
+
+/* ---- payments history and refund requests (demo storage; real-mode.js swaps in the server) ---- */
+var ORD={list:function(cb){cb(U.orders||[])},refund:function(id,reason,cb){(U.orders||[]).forEach(function(o){if(o.id===id)o.st="refund requested"});save();cb()}};
+var _pm=payModal;payModal=function(t,x,a,cb){_pm(t,x,a,function(){U.orders=U.orders||[];U.orders.unshift({id:"DEMO-"+Date.now(),title:t,amt:a,t:Date.now(),st:"paid"});U.orders=U.orders.slice(0,30);save();cb()})};
+function pageOrders(ok){ORD.list(function(a){page(bar("Payments and refunds")+'<div class="pg"><h2>Payments and refunds</h2><p class="s">See what you bought and ask for a refund. Read the <button class="lnk" data-go="refund">Refund Policy</button> first.</p>'+(ok?'<div class="ok-box">Refund request sent. We will review it within 3 working days.</div>':'')
+ +(a.length?a.map(function(o,i){var can=o.st==="paid"&&(!/^Compass Plus/.test(o.title)||Date.now()-o.t<=7*864e5);return'<div class="item rv" style="--d:'+i*60+'ms"><div><b>'+esc(o.title)+'</b><small>'+esc(o.amt)+' · '+fmt(o.t)+'</small><span class="badge '+(o.st==="paid"?'on':'')+'" style="margin-top:6px">'+(o.st==="paid"?"Paid":o.st==="refunded"?"Refunded":o.st==="pending verification"?"Waiting for confirmation":"Refund requested")+'</span></div>'+(can?'<button class="chip go" data-rq="'+esc(o.id)+'">Request refund</button>':'')+(!window.REALMODE&&o.st==="pending verification"?'<button class="chip go" data-sim="'+esc(o.id)+'">Simulate approval (demo)</button>':'')+'</div>'}).join(""):'<div class="panel"><p class="empty">No payments yet.</p></div>')+'</div>')})}
+function refundModal(id){var o=document.createElement("div");o.className="ov";
+ o.innerHTML='<div class="modal"><h3 class="mh">Request a refund</h3><label class="lab2">Reason<select class="fld" id="rqr">'+opts(["Charged twice","Paid but it did not unlock","Technical problem","Changed my mind (within 7 days)","Other"])+'</select></label><label class="lab2">Anything else we should know?<textarea class="fld" id="rqn" rows="3" maxlength="200"></textarea></label><button class="btn" id="rqs">Send request</button><button class="btn o" id="rqc" style="color:var(--ink);border-color:var(--line)">Cancel</button></div>';
+ document.body.appendChild(o);o.querySelector("#rqc").onclick=function(){o.remove()};
+ o.querySelector("#rqs").onclick=function(){var r=$("rqr").value+($("rqn").value.trim()?": "+$("rqn").value.trim():"");o.remove();ORD.refund(id,r,function(){pageOrders(true)})}}
+
+/* ---- structured, animated dashboard ---- */
+function greet(){var h=new Date().getHours();return h<12?"Good morning":h<17?"Good afternoon":"Good evening"}
+function countUp(root){if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return;root.querySelectorAll(".dn").forEach(function(el){var m=el.textContent.match(/^(\D*)(\d+)(\D*)$/);if(!m)return;var n=+m[2],t0=performance.now();(function f(t){var p=Math.min((t-t0)/800,1);el.textContent=m[1]+Math.round(n*(1-Math.pow(1-p,3)))+m[3];if(p<1)requestAnimationFrame(f)})(t0)})}
+function renderGrid(){var n=0;$("grid").className="groups";
+ $("grid").innerHTML='<nav class="qn" aria-label="Sections">'+GROUPS.map(function(g){return'<button data-sc="'+g[0]+'">'+g[1]+'</button>'}).join("")+'</nav>'
+ +GROUPS.map(function(g){return'<section class="gs" id="g-'+g[0]+'"><div class="gh rv" style="--d:'+n*50+'ms"><div><h3>'+g[1]+'</h3><small>'+g[2]+'</small></div><span class="gc">'+g[3].length+'</span></div><div class="grid">'
+  +g[3].map(function(id){var t=TL[id],lk=(id==="ai"||id==="mentor"||id==="live")&&!U.plus?"lock":(id==="tests"?"pay":"");return'<button class="tile rv '+lk+'" data-go="'+id+'" style="--d:'+(80+(n++)*60)+'ms"><i>'+t[0]+'</i><b>'+t[1]+'</b><span>'+t[2]+'</span><u aria-hidden="true">→</u></button>'}).join("")+'</div></section>'}).join("");
+ rev($("vHome"));setTimeout(function(){document.querySelectorAll("#grid .rv,#dash .rv").forEach(function(e){e.style.setProperty("--d","0ms")})},1800)}
+function dashExtras(){var d=$("dash"),g=d.querySelector(".dash");
+ d.insertAdjacentHTML("afterbegin",'<div class="greet rv"><h2>'+greet()+', '+esc((U.name||"").split(" ")[0])+'</h2><p>Small steps every day lead to the top.</p></div>');
+ if(g)g.insertAdjacentHTML("beforeend",'<button class="dc rv" data-go="flash"><span class="dn">'+dueAll()+'</span><small>flashcards due</small></button>');
+ rev(d);countUp(d)}
+function legalFoot(){var f=$("lf");if(f)f.innerHTML='<div class="orn"><i></i></div><p>© 2026 Compass</p>'+legalLinks()}
+var _th2=toHome;toHome=function(){_th2();renderGrid();dashExtras();legalFoot()};
+
+document.addEventListener("click",function(e){var t=e.target,el;
+ if(el=t.closest("[data-ff]")){pageFlash(el.dataset.ff);return}
+ if(t.closest("#fc")){flipCard();return}
+ if(el=t.closest("[data-fr]")){rateCard(el.dataset.fr==="1");return}
+ if(el=t.closest("[data-sc]")){var g=$("g-"+el.dataset.sc);if(g)g.scrollIntoView({behavior:"smooth",block:"start"});return}
+ if(el=t.closest("[data-rq]"))refundModal(el.dataset.rq)});
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.id==="fc"){e.preventDefault();flipCard()}});
+/* ---- UPI payment option and NCERT-style worked solutions ---- */
+var UPI={id:"harshitup09@fam",name:"Compass"}; // the UPI option sends money to this ID (the live server can override it)
+var UPIAPI={ // demo storage; real-mode.js swaps in the server
+ create:function(item,amt,cb){cb("CMP"+Math.floor(100000+Math.random()*900000))},
+ submit:function(ref,utr,item,title,amt,cb){U.orders=U.orders||[];U.orders.unshift({id:"UPI-"+ref,title:title,amt:"₹"+amt,t:Date.now(),st:"pending verification",ref:ref,utr:utr,item:item});U.orders=U.orders.slice(0,30);save();cb()}};
+function loadQR(cb){if(window.QRCode)return cb();var s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";s.onload=cb;s.onerror=function(){cb()};document.head.appendChild(s)}
+
+function chooseMethod(item,title,amt,onOnline){
+ if(window.RAZORPAY_ON===false){upiFlow(item,title,amt);return}
+ var o=document.createElement("div");o.className="ov";
+ o.innerHTML='<div class="modal"><h3 class="mh">Choose how to pay</h3><p style="margin:0 0 12px">'+esc(title)+' · ₹'+amt+'</p><button class="btn" id="m1">Pay online (cards, UPI apps, netbanking)</button><button class="btn o2" id="m2">Pay by UPI QR or UPI ID</button><button class="btn o" id="mc" style="color:var(--ink);border-color:var(--line)">Cancel</button><p style="font-size:12px;color:var(--mute);margin:0">Online payment unlocks instantly. UPI QR payments are confirmed by us, usually within 24 hours.</p></div>';
+ document.body.appendChild(o);
+ o.querySelector("#mc").onclick=function(){o.remove()};
+ o.querySelector("#m1").onclick=function(){o.remove();onOnline()};
+ o.querySelector("#m2").onclick=function(){o.remove();upiFlow(item,title,amt)}}
+
+function upiFlow(item,title,amt){UPIAPI.create(item,amt,function(ref){
+ var link="upi://pay?pa="+UPI.id+"&pn="+encodeURIComponent(UPI.name)+"&am="+Number(amt).toFixed(2)+"&cu=INR&tn="+encodeURIComponent("Compass "+ref);
+ var o=document.createElement("div");o.className="ov";
+ o.innerHTML='<div class="modal" style="max-height:92vh;overflow:auto"><h3 class="mh">Pay ₹'+amt+' by UPI</h3>'
+  +(window.REALMODE?'':'<div class="ok-box" style="border-color:var(--hot);background:rgba(192,33,58,.12)">This is the preview version. Please do not send real money here: unlocking works only on the live site.</div>')
+  +'<p style="margin:0 0 10px;font-size:14px">Scan the QR with any UPI app, or tap the button on your phone. Pay exactly ₹'+amt+'.</p>'
+  +'<div style="text-align:center"><div id="qrb" style="display:inline-block;background:#fff;padding:10px;border-radius:12px;min-height:40px"></div></div>'
+  +'<a class="btn" id="upl" href="'+esc(link)+'" style="margin-top:10px">Open UPI app</a>'
+  +'<div class="tk"><div><small>UPI ID</small><br><b>'+esc(UPI.id)+'</b></div><button class="chip" id="cpy">Copy</button></div>'
+  +'<div class="tk"><div><small>Type this in the payment note</small><br><b>Compass '+esc(ref)+'</b></div></div>'
+  +'<label class="lab2" for="utr">After paying, enter the 12-digit UTR or reference number shown in your UPI app</label><input class="fld" id="utr" inputmode="numeric" maxlength="12" placeholder="12-digit number" autocomplete="off"><div class="msg" id="utm" style="color:var(--hot);min-height:18px;font-size:13px"></div>'
+  +'<button class="btn" id="utb">I have paid</button><button class="btn o" id="utc" style="color:var(--ink);border-color:var(--line)">Cancel</button>'
+  +'<p style="font-size:12px;color:var(--mute);margin:0">We confirm the payment by checking our UPI account, usually within 24 hours. Your plan or test unlocks once it is confirmed.</p></div>';
+ document.body.appendChild(o);
+ loadQR(function(){var b=o.querySelector("#qrb");if(window.QRCode&&b)new QRCode(b,{text:link,width:176,height:176})});
+ o.querySelector("#cpy").onclick=function(){var b=this;try{navigator.clipboard.writeText(UPI.id).then(function(){b.textContent="Copied"},function(){b.textContent="Copy failed"})}catch(e){b.textContent="Copy failed"}};
+ o.querySelector("#utc").onclick=function(){o.remove()};
+ o.querySelector("#utb").onclick=function(){var u=$("utr").value.trim();if(!/^\d{12}$/.test(u)){$("utm").textContent="Enter the 12-digit UTR or reference number.";return}
+  UPIAPI.submit(ref,u,item,title,amt,function(){o.remove();pageOrders();var p=$("vPage").querySelector(".s");if(p)p.insertAdjacentHTML("afterend",'<div class="ok-box">Reference received. We will confirm your payment, usually within 24 hours.</div>')})}})}
+
+var _buy=buyPlus,_pay=pay;
+buyPlus=function(){var x=PLANS[SEL];chooseMethod({type:"plan",id:SEL},"Compass Plus · "+x.n,x.p,function(){_buy()})};
+pay=function(key){chooseMethod({type:"test",id:key},"Test: "+key,10,function(){_pay(key)})};
+function simApprove(id){var o=(U.orders||[]).filter(function(x){return x.id===id})[0];if(!o||!o.item)return;
+ if(o.item.type==="plan"){U.plus=o.item.id;U.plusEnd=Math.max(Date.now(),U.plusEnd||0)+PLANS[o.item.id].d*864e5}else{U.paid=U.paid||{};U.paid[o.item.id]=true}
+ o.st="paid";save();pageOrders()}
+
+/* ---- original NCERT-style worked solutions (Maths) ---- */
+var SOLS={
+"Real Numbers":[
+ {q:"Find the HCF and LCM of 96 and 404 by prime factorisation.",s:["96 = 2⁵ × 3 and 404 = 2² × 101.","HCF = product of the smallest powers of the common primes = 2² = 4.","LCM = product of the greatest powers of all the primes = 2⁵ × 3 × 101 = 9696.","Check: HCF × LCM = 4 × 9696 = 38784, and 96 × 404 = 38784."],a:"HCF = 4, LCM = 9696"},
+ {q:"Use Euclid’s division algorithm to find the HCF of 135 and 225.",s:["225 = 135 × 1 + 90.","135 = 90 × 1 + 45.","90 = 45 × 2 + 0. The remainder is now 0."],a:"HCF = 45 (the last divisor)"},
+ {q:"Prove that 3 + 2√5 is irrational.",s:["Assume 3 + 2√5 is rational, so 3 + 2√5 = a/b with a, b integers and b ≠ 0.","Then √5 = (a − 3b)/(2b).","The right side is a ratio of integers, so √5 would be rational.","But √5 is irrational. This contradiction shows our assumption was wrong."],a:"3 + 2√5 is irrational"}],
+"Polynomials":[
+ {q:"Find the zeroes of x² − 2x − 8 and verify the relation between the zeroes and the coefficients.",s:["Factorise: x² − 4x + 2x − 8 = x(x − 4) + 2(x − 4) = (x − 4)(x + 2).","The zeroes are x = 4 and x = −2.","Sum of zeroes = 4 + (−2) = 2, and −b/a = −(−2)/1 = 2. ✓","Product of zeroes = 4 × (−2) = −8, and c/a = −8/1 = −8. ✓"],a:"The zeroes are 4 and −2"},
+ {q:"Find a quadratic polynomial whose sum and product of zeroes are −3 and 2.",s:["A quadratic with sum S and product P of zeroes is x² − Sx + P.","Here S = −3 and P = 2, so the polynomial is x² − (−3)x + 2."],a:"x² + 3x + 2"},
+ {q:"Find the zeroes of 4x² − 4x + 1.",s:["4x² − 4x + 1 = (2x − 1)².","So 2x − 1 = 0 twice, giving x = 1/2 twice.","Check: sum = 1 = −(−4)/4 and product = 1/4 = c/a. ✓"],a:"Both zeroes are 1/2"}],
+"Pair of Linear Equations in Two Variables":[
+ {q:"Solve by elimination: 3x + 2y = 12 and 5x − 2y = 4.",s:["Add the two equations: 8x = 16, so x = 2.","Put x = 2 in 3x + 2y = 12: 6 + 2y = 12, so y = 3.","Check in 5x − 2y: 10 − 6 = 4. ✓"],a:"x = 2, y = 3"},
+ {q:"The sum of two numbers is 27 and their difference is 5. Find the numbers.",s:["Let the numbers be x and y: x + y = 27 and x − y = 5.","Add: 2x = 32, so x = 16.","Then y = 27 − 16 = 11."],a:"The numbers are 16 and 11"},
+ {q:"Does 2x + 3y = 7 and 4x + 6y = 14 have a solution? How many?",s:["a₁/a₂ = 2/4 = 1/2, b₁/b₂ = 3/6 = 1/2 and c₁/c₂ = 7/14 = 1/2.","All three ratios are equal, so the two lines coincide."],a:"Consistent, with infinitely many solutions"}],
+"Quadratic Equations":[
+ {q:"Solve 2x² − 7x + 3 = 0 by factorisation.",s:["Split the middle term: 2x² − 6x − x + 3 = 0.","2x(x − 3) − 1(x − 3) = 0, so (2x − 1)(x − 3) = 0.","Hence x = 1/2 or x = 3."],a:"x = 1/2 or x = 3"},
+ {q:"Solve x² + 4x − 5 = 0 using the quadratic formula.",s:["Here a = 1, b = 4, c = −5, so D = b² − 4ac = 16 + 20 = 36.","x = (−4 ± √36)/2 = (−4 ± 6)/2.","x = 2/2 = 1 or x = −10/2 = −5."],a:"x = 1 or x = −5"},
+ {q:"Find the value of k for which 2x² + kx + 3 = 0 has two equal roots.",s:["Equal roots need D = 0.","D = k² − 4(2)(3) = k² − 24 = 0.","So k² = 24 and k = ±2√6."],a:"k = 2√6 or k = −2√6"},
+ {q:"Find the nature of the roots of 3x² − 4√3x + 4 = 0.",s:["a = 3, b = −4√3, c = 4.","D = (−4√3)² − 4(3)(4) = 48 − 48 = 0.","D = 0, so the roots are real and equal."],a:"Real and equal roots (each equal to 2/√3)"}],
+"Arithmetic Progressions":[
+ {q:"Find the 20th term of the AP 3, 7, 11, …",s:["a = 3 and d = 7 − 3 = 4.","aₙ = a + (n − 1)d, so a₂₀ = 3 + 19 × 4 = 3 + 76 = 79."],a:"79"},
+ {q:"Which term of the AP 5, 11, 17, … is 101?",s:["a = 5 and d = 6. Let aₙ = 101.","5 + (n − 1) × 6 = 101, so (n − 1) × 6 = 96.","n − 1 = 16, so n = 17."],a:"The 17th term"},
+ {q:"Find the sum of the first 20 terms of 2, 5, 8, …",s:["a = 2 and d = 3.","Sₙ = n/2 [2a + (n − 1)d], so S₂₀ = 20/2 [4 + 19 × 3].","= 10 × (4 + 57) = 10 × 61 = 610."],a:"610"},
+ {q:"Find the sum of the first 15 multiples of 8.",s:["The multiples are 8, 16, 24, …, so a = 8, d = 8 and n = 15.","The last term is 8 × 15 = 120.","S = n/2 (a + l) = 15/2 × (8 + 120) = 15 × 64 = 960."],a:"960"}]};
+var _pl2=pageList;pageList=function(k,s){_pl2(k,s);if(k!=="ncert")return;
+ document.querySelectorAll("#vPage .item").forEach(function(it){var b=it.querySelector("b"),so=it.querySelector(".soon");if(!b||!so)return;var ch=b.textContent.replace("NCERT solutions: ","");
+  if(SOLS[ch]&&(s||uSubs()[0])==="Maths")so.outerHTML='<button class="pbtn go" data-sol="'+esc(ch)+'">View</button>'})};
+function pageSol(ch){var a=SOLS[ch]||[];
+ page('<div class="top"><button data-go="ncert">← Chapters</button><b>'+esc(ch)+'</b><span></span></div><div class="pg"><h2>'+esc(ch)+'</h2><p class="s">Original worked examples in the style of NCERT exercises. Try each question first, then open the solution.</p>'
+ +a.map(function(x,i){return'<details class="faq rv" style="--d:'+i*60+'ms"><summary>Q'+(i+1)+'. '+esc(x.q)+'</summary><div class="steps">'+x.s.map(function(t,j){return'<p><b>Step '+(j+1)+':</b> '+esc(t)+'</p>'}).join("")+'<p class="ans">Answer: '+esc(x.a)+'</p></div></details>'}).join("")+'</div>')}
+document.addEventListener("click",function(e){var el;
+ if(el=e.target.closest("[data-sol]")){pageSol(el.dataset.sol);return}
+ if(el=e.target.closest("[data-sim]"))simApprove(el.dataset.sim)});
+if(U&&U.done)toHome();else if(U&&U.via)viewProfile();else viewLogin();
+
+render();
+</script>
+<script type="module" src="real-mode.js"></script>
+</body>
+</html>

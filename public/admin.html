@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compass admin</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px}button{padding:8px 14px;border-radius:8px;border:1px solid #999;cursor:pointer;margin-right:6px}.c{border:1px solid #ccc;border-radius:10px;padding:12px;margin:10px 0}</style></head>
+<body><h1>Compass admin</h1><button id="in">Sign in with Google</button>
+<h2>UPI payments waiting for confirmation</h2><p>Open your UPI app, find a payment with the same UTR and amount, then tap Approve.</p><div id="upi"></div>
+<h2>Refund requests</h2><div id="ref"></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const cfg=await fetch("/api/config").then(r=>r.json()),auth=getAuth(initializeApp(cfg.firebase));
+const call=async(p,m="GET")=>{const r=await fetch("/api"+p,{method:m,headers:{Authorization:"Bearer "+await auth.currentUser.getIdToken()}});const j=await r.json();if(!r.ok)throw new Error(j.error);return j};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const card=(o,k,extra)=>`<div class="c"><b>${esc(o.type)}: ${esc(o.id)}</b> · Rs ${o.amount/100}<br>${extra}<br><br><button data-k="${k}" data-a="approve" data-i="${esc(o.oid)}">Approve</button><button data-k="${k}" data-a="reject" data-i="${esc(o.oid)}">Reject</button></div>`;
+async function load(){
+ try{const a=await call("/admin/upi");document.getElementById("upi").innerHTML=a.length?a.map(o=>card(o,"upi","UTR: <b>"+esc(o.utr)+"</b> · note: Compass "+esc(o.ref)+"<br>Sent "+new Date(o.submittedAt).toLocaleString())).join(""):"Nothing waiting."}catch(e){document.getElementById("upi").textContent=e.message}
+ try{const a=await call("/admin/refunds");document.getElementById("ref").innerHTML=a.length?a.map(o=>card(o,"refunds","Reason: "+esc(o.refundReason||"")+"<br>Paid by "+(o.method==="upi"?"UPI (you must send the money back yourself)":"Razorpay")+" on "+new Date(o.paidAt).toLocaleString())).join(""):"No pending requests."}catch(e){document.getElementById("ref").textContent=e.message}
+}
+document.body.onclick=async e=>{const b=e.target.closest("button[data-a]");if(!b)return;b.disabled=true;try{const r=await call("/admin/"+b.dataset.k+"/"+b.dataset.i+"/"+b.dataset.a,"POST");if(r.manual)alert("Marked as refunded. Now send the money back to the student from your UPI app.")}catch(x){alert(x.message)}load()};
+document.getElementById("in").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider());
+onAuthStateChanged(auth,u=>{if(u)load()});
+</script></body></html>
