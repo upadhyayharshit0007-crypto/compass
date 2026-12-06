@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Compass admin</title>
 <style>body{font:16px/1.5 system-ui,sans-serif;max-width:720px;margin:0 auto;padding:20px}button{padding:8px 14px;border-radius:8px;border:1px solid #999;cursor:pointer;margin-right:6px}.c{border:1px solid #ccc;border-radius:10px;padding:12px;margin:10px 0}</style></head>
 <body><h1>Compass admin</h1><button id="in">Sign in with Google</button>
+<p id="me"></p>
 <h2>UPI payments waiting for confirmation</h2><p>Open your UPI app, find a payment with the same UTR and amount, then tap Approve.</p><div id="upi"></div>
 <h2>Refund requests</h2><div id="ref"></div>
 <script type="module">
@@ -16,5 +17,5 @@ async function load(){
 }
 document.body.onclick=async e=>{const b=e.target.closest("button[data-a]");if(!b)return;b.disabled=true;try{const r=await call("/admin/"+b.dataset.k+"/"+b.dataset.i+"/"+b.dataset.a,"POST");if(r.manual)alert("Marked as refunded. Now send the money back to the student from your UPI app.")}catch(x){alert(x.message)}load()};
 document.getElementById("in").onclick=()=>signInWithPopup(auth,new GoogleAuthProvider());
-onAuthStateChanged(auth,u=>{if(u)load()});
+onAuthStateChanged(auth,u=>{if(u){document.getElementById("me").innerHTML="Signed in as <b>"+esc(u.email||"")+"</b><br>Your user ID: <b>"+esc(u.uid)+"</b>";load()}});
 </script></body></html>
