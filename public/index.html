@@ -878,7 +878,7 @@ document.addEventListener("click",function(e){var el;
 /* ---- free lecture channels (third-party YouTube) ---- */
 var CHANNELS=[
  {n:"PW (Physics Wallah)",s:"PW",q:"PW UP Board class 10",url:""},
- {n:"Next Topper",s:"Next Topper",q:"Next Topper UP Board class 10",url:""},
+ {n:"Next Topper",s:"Next Topper",q:"Next Topper UP Board class 10",cid:"UC6k0UlWg59GNng1T-3X71DA",url:"https://www.youtube.com/channel/UC6k0UlWg59GNng1T-3X71DA"},
  {n:"Gyanodey ke Guru Ji",s:"Gyanodey ke Guru Ji",q:"Gyanodey ke Guru Ji class 10",url:""}]; // paste a channel's https link in url to open it directly; otherwise the button searches YouTube
 var SUBW={"Maths":"maths","Science":"science","Social Science":"SST"};
 function ytSearch(q){return"https://www.youtube.com/results?search_query="+encodeURIComponent(q)}
@@ -886,7 +886,7 @@ var _pl3=pageList;pageList=function(k,s){_pl3(k,s);if(k!=="videos")return;var su
  if(p)p.insertAdjacentHTML("afterend",'<div class="panel"><b>Free lecture channels</b><p class="s" style="margin:4px 0 10px">These are other people’s YouTube channels, not run by Compass. Tap one to watch their Class 10 lectures.</p><div class="chips" style="margin:0">'+CHANNELS.map(function(c){return'<a class="chip" target="_blank" rel="noopener" href="'+esc(/^https:\/\//.test(c.url)?c.url:ytSearch(c.q))+'">'+esc(c.n)+' ↗</a>'}).join("")+'</div></div>');
  if(!SUBW[sub])return;
  document.querySelectorAll("#vPage .item").forEach(function(it){var b=it.querySelector("b"),so=it.querySelector(".soon");if(!b||!so)return;var ch=b.textContent.replace("Lecture: ","");
-  so.outerHTML='<div class="vl">'+CHANNELS.map(function(c){return'<a class="chip" target="_blank" rel="noopener" href="'+esc(ytSearch(ch+" class 10 "+SUBW[sub]+" "+c.s))+'">'+esc(c.s)+'</a>'}).join("")+'</div>'})};
+  so.outerHTML='<div class="vl">'+CHANNELS.map(function(c){return'<a class="chip" target="_blank" rel="noopener" href="'+esc(/^UC[\w-]{22}$/.test(c.cid||"")?"https://www.youtube.com/channel/"+c.cid+"/search?query="+encodeURIComponent(ch+" class 10"):ytSearch(ch+" class 10 "+SUBW[sub]+" "+c.s))+'">'+esc(c.s)+'</a>'}).join("")+'</div>'})};
 if(U&&U.done)toHome();else if(U&&U.via)viewProfile();else viewLogin();
 
 render();
