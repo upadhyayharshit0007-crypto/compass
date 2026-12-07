@@ -264,7 +264,7 @@ button.lnk{font-size:inherit;color:var(--gold);opacity:1}
 .agree input{margin-top:3px;flex:none}.agree button.lnk{color:#E3C98B;font-size:13px}
 .modal .fld{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .modal select.fld option{color:var(--ink)}
-.steps{padding:0 0 4px}.steps p{margin:0 0 8px;color:var(--ink)}.steps .ans{font-weight:700;color:var(--gold)}.tk .chip{flex:none}</style>
+.steps{padding:0 0 4px}.steps p{margin:0 0 8px;color:var(--ink)}.steps .ans{font-weight:700;color:var(--gold)}.tk .chip{flex:none}.item{flex-wrap:wrap}.vl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-left:60px}.vl .chip{font-size:12px;padding:3px 10px}a.chip{text-decoration:none;color:var(--ink);display:inline-block}</style>
 </head>
 <body>
 <div id="vLogin" class="view hid"></div><div id="vProfile" class="view hid"></div><div id="vHome" class="view hid"><div class="top"><b><span class="crest"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z" fill="currentColor" stroke="none"/></svg></span><span class="wm">COMPASS</span></b><span id="who"></span><button class="av" id="avb" data-go="profile" aria-label="Open profile"></button><button class="upp" id="upp" data-go="upgrade">Upgrade</button></div><header class="hero">
@@ -875,6 +875,18 @@ function pageSol(ch){var a=SOLS[ch]||[];
 document.addEventListener("click",function(e){var el;
  if(el=e.target.closest("[data-sol]")){pageSol(el.dataset.sol);return}
  if(el=e.target.closest("[data-sim]"))simApprove(el.dataset.sim)});
+/* ---- free lecture channels (third-party YouTube) ---- */
+var CHANNELS=[
+ {n:"PW (Physics Wallah)",s:"PW",q:"PW UP Board class 10",url:""},
+ {n:"Next Topper",s:"Next Topper",q:"Next Topper UP Board class 10",url:""},
+ {n:"Gyanodey ke Guru Ji",s:"Gyanodey ke Guru Ji",q:"Gyanodey ke Guru Ji class 10",url:""}]; // paste a channel's https link in url to open it directly; otherwise the button searches YouTube
+var SUBW={"Maths":"maths","Science":"science","Social Science":"SST"};
+function ytSearch(q){return"https://www.youtube.com/results?search_query="+encodeURIComponent(q)}
+var _pl3=pageList;pageList=function(k,s){_pl3(k,s);if(k!=="videos")return;var sub=s||uSubs()[0],p=$("vPage").querySelector(".s");
+ if(p)p.insertAdjacentHTML("afterend",'<div class="panel"><b>Free lecture channels</b><p class="s" style="margin:4px 0 10px">These are other people’s YouTube channels, not run by Compass. Tap one to watch their Class 10 lectures.</p><div class="chips" style="margin:0">'+CHANNELS.map(function(c){return'<a class="chip" target="_blank" rel="noopener" href="'+esc(/^https:\/\//.test(c.url)?c.url:ytSearch(c.q))+'">'+esc(c.n)+' ↗</a>'}).join("")+'</div></div>');
+ if(!SUBW[sub])return;
+ document.querySelectorAll("#vPage .item").forEach(function(it){var b=it.querySelector("b"),so=it.querySelector(".soon");if(!b||!so)return;var ch=b.textContent.replace("Lecture: ","");
+  so.outerHTML='<div class="vl">'+CHANNELS.map(function(c){return'<a class="chip" target="_blank" rel="noopener" href="'+esc(ytSearch(ch+" class 10 "+SUBW[sub]+" "+c.s))+'">'+esc(c.s)+'</a>'}).join("")+'</div>'})};
 if(U&&U.done)toHome();else if(U&&U.via)viewProfile();else viewLogin();
 
 render();
