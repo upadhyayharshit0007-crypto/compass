@@ -264,7 +264,15 @@ button.lnk{font-size:inherit;color:var(--gold);opacity:1}
 .agree input{margin-top:3px;flex:none}.agree button.lnk{color:#E3C98B;font-size:13px}
 .modal .fld{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .modal select.fld option{color:var(--ink)}
-.steps{padding:0 0 4px}.steps p{margin:0 0 8px;color:var(--ink)}.steps .ans{font-weight:700;color:var(--gold)}.tk .chip{flex:none}.item{flex-wrap:wrap}.vl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-left:60px}.vl .chip{font-size:12px;padding:3px 10px}a.chip{text-decoration:none;color:var(--ink);display:inline-block}</style>
+.steps{padding:0 0 4px}.steps p{margin:0 0 8px;color:var(--ink)}.steps .ans{font-weight:700;color:var(--gold)}.tk .chip{flex:none}.item{flex-wrap:wrap}.vl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;padding-left:60px}.vl .chip{font-size:12px;padding:3px 10px}a.chip{text-decoration:none;color:var(--ink);display:inline-block}.dk{position:relative;flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--surface);transition:background .25s,border-color .25s,transform .25s}
+.dk::after{content:"";position:absolute;left:9px;top:3px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.dk[aria-pressed="true"]{background:var(--low);border-color:var(--low);transform:scale(1.1)}
+.dk[aria-pressed="true"]::after{transform:rotate(45deg) scale(1)}
+.item.today{border-color:var(--gold2);box-shadow:0 8px 22px -14px var(--gold)}
+.soonb{font-size:11px;font-weight:700;border:1px solid rgba(212,182,118,.6);border-radius:999px;padding:0 8px;margin-left:6px;color:#E3C98B;white-space:nowrap}
+@media print{.top,.noprint,footer,.lf,button{display:none!important}body{background:#fff;color:#000}.panel,.tk{border-color:#999}}
+</style>
+
 </head>
 <body>
 <div id="vLogin" class="view hid"></div><div id="vProfile" class="view hid"></div><div id="vHome" class="view hid"><div class="top"><b><span class="crest"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/><path d="M16 8l-2.2 5.8L8 16l2.2-5.8z" fill="currentColor" stroke="none"/></svg></span><span class="wm">COMPASS</span></b><span id="who"></span><button class="av" id="avb" data-go="profile" aria-label="Open profile"></button><button class="upp" id="upp" data-go="upgrade">Upgrade</button></div><header class="hero">
@@ -564,7 +572,7 @@ function pageProfile(){
  page(bar("My Profile")+'<div class="pg"><div class="pcard rv"><label class="avatar" title="Change photo">'+avHtml()+'<input type="file" accept="image/*" id="pf" hidden><em>Change</em></label><div><h2 style="margin:0">'+esc(U.name)+'</h2><div class="s" style="margin:2px 0 8px">@'+esc(U.username)+'</div><span class="badge '+(U.plus?'on':'')+'">'+(U.plus?'Plus member':'Free plan')+'</span></div></div>'
  +'<h3 class="sh">Your details</h3><div class="panel rv"><label class="lab" for="en">Name</label><input class="fld" id="en" value="'+esc(U.name)+'"><label class="lab">Username</label><input class="fld" value="'+esc(U.username)+'" disabled><label class="lab" for="ed">Date of birth</label><input class="fld" type="date" id="ed" value="'+esc(U.dob||"")+'"><label class="lab">Class</label><input class="fld" value="Class '+esc(U.cls)+' (UP Board)" disabled><label class="lab" for="ey">Board exam year</label><select class="fld" id="ey">'+opts([2027,2028,2029,2030],U.year)+'</select><label class="lab">Logged in with</label><input class="fld" value="'+esc(U.via)+'" disabled><span class="lab">Additional subjects</span><div class="sc" id="es">'+EXTRA.map(function(s){return'<button type="button" aria-pressed="'+((U.subs||[]).indexOf(s)>-1)+'">'+s+'</button>'}).join("")+'</div><div class="msg" id="em"></div><button class="btn" id="esv">Save changes</button></div>'
  +'<h3 class="sh">App theme</h3><div class="seg rv">'+[["auto","Auto"],["light","Light"],["dark","Dark"]].map(function(x){return'<button data-th="'+x[0]+'" aria-pressed="'+((U.theme||"auto")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>'
- +'<h3 class="sh">Plan</h3><div class="panel rv">'+(U.plus?'<b>You are on Compass Plus.</b><p class="s" style="margin:6px 0 0">AI Doubt Solver, Personal Mentor, Live Classes and priority help are unlocked.</p>':'<b>Free plan</b><p class="s" style="margin:6px 0 12px">Upgrade for ₹49 to unlock the AI Doubt Solver, Personal Mentor and Live Classes.</p><button class="btn" data-go="upgrade">See Plus features</button>')+'</div>'
+ +'<h3 class="sh">Plan</h3><div class="panel rv">'+(U.plus?'<b>You are on Compass Plus.</b><p class="s" style="margin:6px 0 0">Study Planner, weak-chapter report, formula sheets, mentor requests and priority help are unlocked.</p>':'<b>Free plan</b><p class="s" style="margin:6px 0 12px">Upgrade to unlock the Study Planner, weak-chapter report, formula sheets and mentor requests.</p><button class="btn" data-go="upgrade">See Plus features</button>')+'</div>'
  +'<h3 class="sh">Support</h3><button class="btn o2" data-go="help">Help desk</button><button class="btn o2" data-lo="1">Log out</button></div>')}
 function setPhoto(f){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var c=document.createElement("canvas"),s=Math.min(im.width,im.height),S=200;c.width=c.height=S;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,S,S);U.photo=c.toDataURL("image/jpeg",.8);save();pageProfile()};im.src=r.result};r.readAsDataURL(f)}
 function saveProfile(){var n=$("en").value.trim(),d=$("ed").value,yb=d?+d.slice(0,4):0,m=$("em");m.className="msg";
@@ -590,7 +598,7 @@ function ask(){var q=$("aq").value.trim();if(!q)return;$("aq").value="";CHAT.pus
 
 /* mentor */
 function pageMentor(ok){if(!U.plus)return pageUpgrade();var rq=U.mentor||[];
- page(bar("Personal Mentor")+'<div class="pg"><h2>Request a mentor</h2><p class="s">Tell us what you need help with. A mentor will contact you (demo: no real mentors are connected yet).</p>'+(ok===true?'<div class="ok-box">Request sent. A mentor will contact you soon.</div>':'')+'<div class="panel"><label class="lab" for="mnS">Subject</label><select class="fld" id="mnS">'+opts(uSubs())+'</select><label class="lab" for="mnT">What do you need help with?</label><textarea class="fld" id="mnT" rows="3" maxlength="300" placeholder="e.g. I find Trigonometry difficult"></textarea><label class="lab" for="mnW">Preferred time</label><select class="fld" id="mnW">'+opts(["Weekday evening","Weekend morning","Weekend evening"])+'</select><div class="msg" id="mnM"></div><button class="btn" id="mnR">Send request</button></div>'+(rq.length?'<h3 class="sh">Your requests</h3><div class="panel">'+rq.map(function(r){return'<div class="tk"><div><b>'+esc(r.s)+'</b><br><small>'+esc(r.t)+'</small></div><small>'+esc(r.w)+'<br>Requested</small></div>'}).join("")+'</div>':'')+'</div>')}
+ page(bar("Personal Mentor")+'<div class="pg"><h2>Request a mentor</h2><p class="s">Tell us what you need help with. Your email app will open so you can send us the request, and we will reply by email.</p>'+(ok===true?'<div class="ok-box">Request saved. Your email app should open: please tap Send so we get it, and we will reply by email.</div>':'')+'<div class="panel"><label class="lab" for="mnS">Subject</label><select class="fld" id="mnS">'+opts(uSubs())+'</select><label class="lab" for="mnT">What do you need help with?</label><textarea class="fld" id="mnT" rows="3" maxlength="300" placeholder="e.g. I find Trigonometry difficult"></textarea><label class="lab" for="mnW">Preferred time</label><select class="fld" id="mnW">'+opts(["Weekday evening","Weekend morning","Weekend evening"])+'</select><div class="msg" id="mnM"></div><button class="btn" id="mnR">Send request</button></div>'+(rq.length?'<h3 class="sh">Your requests</h3><div class="panel">'+rq.map(function(r){return'<div class="tk"><div><b>'+esc(r.s)+'</b><br><small>'+esc(r.t)+'</small></div><small>'+esc(r.w)+'<br>Requested</small></div>'}).join("")+'</div>':'')+'</div>')}
 function reqMentor(){var t=$("mnT").value.trim();if(t.length<5){$("mnM").textContent="Write a few words about what you need.";return}
  U.mentor=U.mentor||[];U.mentor.unshift({s:$("mnS").value,t:t,w:$("mnW").value});U.mentor=U.mentor.slice(0,10);save();pageMentor(true)}
 
@@ -601,7 +609,7 @@ function pageLive(){if(!U.plus)return pageUpgrade();
 /* help desk */
 function pageHelp(id){var tk=U.tickets||[];
  page(bar("Help Desk")+'<div class="pg"><h2>How can we help?</h2><p class="s">Find a quick answer, or send us a message.</p>'+FAQ.map(function(x){return'<details class="faq"><summary>'+esc(x[0])+'</summary><p>'+esc(x[1])+'</p></details>'}).join("")
- +'<h3 class="sh">Send us a message'+(U.plus?' · Priority':'')+'</h3>'+(id?'<div class="ok-box">Message sent. Your ticket number is <b>'+esc(id)+'</b>. We will reply on your login (demo).</div>':'')+'<div class="panel"><label class="lab" for="tkT">Topic</label><select class="fld" id="tkT">'+opts(["Payment","Tests and ranks","Login or profile","Notes, papers or videos","Other"])+'</select><label class="lab" for="tkM">Your message</label><textarea class="fld" id="tkM" rows="4" maxlength="500" placeholder="Tell us what went wrong"></textarea><div class="msg" id="tkE"></div><button class="btn" id="tkS">Send message</button>'
+ +'<h3 class="sh">Send us a message'+(U.plus?' · Priority':'')+'</h3>'+(id?'<div class="ok-box">Ticket <b>'+esc(id)+'</b> is saved. Your email app should open: please tap Send so your message reaches us.</div>':'')+'<div class="panel"><label class="lab" for="tkT">Topic</label><select class="fld" id="tkT">'+opts(["Payment","Tests and ranks","Login or profile","Notes, papers or videos","Other"])+'</select><label class="lab" for="tkM">Your message</label><textarea class="fld" id="tkM" rows="4" maxlength="500" placeholder="Tell us what went wrong"></textarea><div class="msg" id="tkE"></div><button class="btn" id="tkS">Send message</button>'
  +(SUPPORT.email?'<p class="s" style="margin:0">Email: <a href="mailto:'+esc(SUPPORT.email)+'">'+esc(SUPPORT.email)+'</a></p>':'')+(/^\d{8,15}$/.test(SUPPORT.wa)?'<p class="s" style="margin:6px 0 0"><a href="https://wa.me/'+SUPPORT.wa+'" target="_blank" rel="noopener">Chat on WhatsApp</a></p>':'')+'</div>'
  +(tk.length?'<h3 class="sh">Your tickets</h3><div class="panel">'+tk.map(function(x){return'<div class="tk"><div><b>'+esc(x.id)+' · '+esc(x.topic)+'</b><br><small>'+esc(x.msg.slice(0,70))+'</small></div><small>'+(x.plus?'Priority<br>':'')+'Open</small></div>'}).join("")+'</div>':'')+'</div>')}
 function sendTicket(){var m=$("tkM").value.trim();if(m.length<8){$("tkE").textContent="Please describe your problem in a few words.";return}
@@ -629,11 +637,11 @@ function fmt(t){return new Date(t).toLocaleDateString("en-IN",{day:"numeric",mon
 function expire(){if(U&&U.plus&&U.plusEnd&&Date.now()>U.plusEnd){U.plus=false;save()}}
 function upLabel(){return(U.plus?"Renew":"Upgrade")+" for ₹"+PLANS[SEL].p+" / "+PLANS[SEL].per}
 function planName(){return PLANS[U.plus]?PLANS[U.plus].n:"Plus"}
-function buyPlus(){var x=PLANS[SEL];payModal("Compass Plus · "+x.n,"Pay ₹"+x.p+" to unlock the AI Doubt Solver, Personal Mentor and Live Classes for one "+x.per+".","₹"+x.p,function(){U.plus=SEL;U.plusEnd=Math.max(Date.now(),U.plusEnd||0)+x.d*864e5;save();pageUpgrade()})}
+function buyPlus(){var x=PLANS[SEL];payModal("Compass Plus · "+x.n,"Pay ₹"+x.p+" to unlock Compass Plus for one "+x.per+".","₹"+x.p,function(){U.plus=SEL;U.plusEnd=Math.max(Date.now(),U.plusEnd||0)+x.d*864e5;save();pageUpgrade()})}
 
 function toHome(){expire();go("Home");applyTheme();$("who").textContent="Hi, "+U.name;$("avb").innerHTML=avHtml();$("upp").classList.toggle("hid",!!U.plus);
  qi=pickQuote();showQ();
- $("plusbar").innerHTML=U.plus?'':'<div class="pbn"><div><b>Compass Plus</b><br><small>From ₹49 a month · AI doubt solver, personal mentor, live classes</small></div><button class="pbtn" data-go="upgrade">Upgrade</button></div>';
+ $("plusbar").innerHTML=U.plus?'':'<div class="pbn"><div><b>Compass Plus</b><br><small>From ₹49 a month · study planner, weak-chapter report, formula sheets, mentor</small></div><button class="pbtn" data-go="upgrade">Upgrade</button></div>';
  var L=U.plus?"":"lock",t=[["chapters","📊","Chapter Analysis","Most repeated chapters and questions",""]].concat(Object.keys(KINDS).map(function(k){return[k,KINDS[k].g,KINDS[k].t,KINDS[k].d,""]})).concat([["tests","🏆","Tests and Rank","Predicted questions with solutions","pay"],["ai","🤖","AI Doubt Solver","Ask any doubt, get steps",L],["mentor","🎓","Personal Mentor","One-to-one guidance",L],["live","🎥","Live Classes","Join live revision sessions",L],["progress","📈","My Progress","Scores, average and trend",""]]);
  $("grid").innerHTML=t.map(function(x,i){return'<button class="tile rv '+x[4]+'" data-go="'+x[0]+'" style="--d:'+i*60+'ms"><i>'+x[1]+'</i><b>'+x[2]+'</b><span>'+x[3]+'</span></button>'}).join("");rev($("vHome"))}
 
@@ -645,7 +653,7 @@ function pageUpgrade(){expire();
 
 function pageProfile(){expire();
  page(bar("My Profile")+'<div class="pg"><div class="pcard rv"><label class="avatar" title="Change photo">'+avHtml()+'<input type="file" accept="image/*" id="pf" hidden><em>Change</em></label><div><h2 style="margin:0">'+esc(U.name)+'</h2><div class="s" style="margin:2px 0 8px">@'+esc(U.username)+'</div><span class="badge '+(U.plus?'on':'')+'">'+(U.plus?'Plus · '+planName():'Free plan')+'</span></div></div>'
- +'<h3 class="sh">Compass Plus</h3><div class="panel rv">'+(U.plus?'<b>You are on Compass Plus ('+esc(planName())+')</b><p class="s" style="margin:6px 0 12px">'+(U.plusEnd?'Valid till '+fmt(U.plusEnd)+'. ':'')+'AI Doubt Solver, Personal Mentor, Live Classes and priority help are unlocked.</p><button class="btn o2" data-go="upgrade">Renew or switch plan</button>':'<b>Upgrade your preparation</b><p class="s" style="margin:6px 0 12px">AI Doubt Solver, Personal Mentor and Live Classes. ₹49 a month or ₹399 a year.</p><button class="btn" data-go="upgrade">See plans</button>')+'</div>'
+ +'<h3 class="sh">Compass Plus</h3><div class="panel rv">'+(U.plus?'<b>You are on Compass Plus ('+esc(planName())+')</b><p class="s" style="margin:6px 0 12px">'+(U.plusEnd?'Valid till '+fmt(U.plusEnd)+'. ':'')+'Study Planner, weak-chapter report, formula sheets, mentor requests and priority help are unlocked.</p><button class="btn o2" data-go="upgrade">Renew or switch plan</button>':'<b>Upgrade your preparation</b><p class="s" style="margin:6px 0 12px">Study Planner, weak-chapter report, formula sheets and mentor requests. ₹49 a month or ₹399 a year.</p><button class="btn" data-go="upgrade">See plans</button>')+'</div>'
  +'<h3 class="sh">Your details</h3><div class="panel rv"><label class="lab" for="en">Name</label><input class="fld" id="en" value="'+esc(U.name)+'"><label class="lab">Username</label><input class="fld" value="'+esc(U.username)+'" disabled><label class="lab" for="ed">Date of birth</label><input class="fld" type="date" id="ed" value="'+esc(U.dob||"")+'"><label class="lab">Class</label><input class="fld" value="Class '+esc(U.cls)+' (UP Board)" disabled><label class="lab" for="ey">Board exam year</label><select class="fld" id="ey">'+opts([2027,2028,2029,2030],U.year)+'</select><label class="lab">Logged in with</label><input class="fld" value="'+esc(U.via)+'" disabled><span class="lab">Additional subjects</span><div class="sc" id="es">'+EXTRA.map(function(s){return'<button type="button" aria-pressed="'+((U.subs||[]).indexOf(s)>-1)+'">'+s+'</button>'}).join("")+'</div><div class="msg" id="em"></div><button class="btn" id="esv">Save changes</button></div>'
  +'<h3 class="sh">App theme</h3><div class="seg rv">'+[["auto","Auto"],["light","Light"],["dark","Dark"]].map(function(x){return'<button data-th="'+x[0]+'" aria-pressed="'+((U.theme||"auto")===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>'
  +'<h3 class="sh">Support</h3><button class="btn o2" data-go="help">Help desk</button><button class="btn o2" data-lo="1">Log out</button></div>')}
@@ -783,7 +791,7 @@ function countUp(root){if(window.matchMedia&&matchMedia("(prefers-reduced-motion
 function renderGrid(){var n=0;$("grid").className="groups";
  $("grid").innerHTML='<nav class="qn" aria-label="Sections">'+GROUPS.map(function(g){return'<button data-sc="'+g[0]+'">'+g[1]+'</button>'}).join("")+'</nav>'
  +GROUPS.map(function(g){return'<section class="gs" id="g-'+g[0]+'"><div class="gh rv" style="--d:'+n*50+'ms"><div><h3>'+g[1]+'</h3><small>'+g[2]+'</small></div><span class="gc">'+g[3].length+'</span></div><div class="grid">'
-  +g[3].map(function(id){var t=TL[id],lk=(id==="ai"||id==="mentor"||id==="live")&&!U.plus?"lock":(id==="tests"?"pay":"");return'<button class="tile rv '+lk+'" data-go="'+id+'" style="--d:'+(80+(n++)*60)+'ms"><i>'+t[0]+'</i><b>'+t[1]+'</b><span>'+t[2]+'</span><u aria-hidden="true">→</u></button>'}).join("")+'</div></section>'}).join("");
+  +g[3].map(function(id){var t=TL[id],lk=(PLUSIDS.indexOf(id)>-1)&&!U.plus?"lock":(id==="tests"?"pay":"");return'<button class="tile rv '+lk+'" data-go="'+id+'" style="--d:'+(80+(n++)*60)+'ms"><i>'+t[0]+'</i><b>'+t[1]+'</b><span>'+t[2]+'</span><u aria-hidden="true">→</u></button>'}).join("")+'</div></section>'}).join("");
  rev($("vHome"));setTimeout(function(){document.querySelectorAll("#grid .rv,#dash .rv").forEach(function(e){e.style.setProperty("--d","0ms")})},1800)}
 function dashExtras(){var d=$("dash"),g=d.querySelector(".dash");
  d.insertAdjacentHTML("afterbegin",'<div class="greet rv"><h2>'+greet()+', '+esc((U.name||"").split(" ")[0])+'</h2><p>Small steps every day lead to the top.</p></div>');
@@ -887,6 +895,73 @@ var _pl3=pageList;pageList=function(k,s){_pl3(k,s);if(k!=="videos")return;var su
  if(!SUBW[sub])return;
  document.querySelectorAll("#vPage .item").forEach(function(it){var b=it.querySelector("b"),so=it.querySelector(".soon");if(!b||!so)return;var ch=b.textContent.replace("Lecture: ","");
   so.outerHTML='<div class="vl">'+CHANNELS.map(function(c){return'<a class="chip" target="_blank" rel="noopener" href="'+esc(/^UC[\w-]{22}$/.test(c.cid||"")?"https://www.youtube.com/channel/"+c.cid+"/search?query="+encodeURIComponent(ch+" class 10"):ytSearch(ch+" class 10 "+SUBW[sub]+" "+c.s))+'">'+esc(c.s)+'</a>'}).join("")+'</div>'})};
+/* ---- more Plus features that really work: planner, weak chapters, formula sheets, email-based help ---- */
+ROUTES.profile=pageProfile; // keep the profile wrapper (payments, policies) in the route table
+var PLUSIDS=["ai","mentor","live","planner","weak","formula"];
+TL.planner=["🗓","Study Planner","Day-by-day plan to your exam"];TL.weak=["📉","Weak Chapters","See what needs more work"];TL.formula=["🖨","Formula Sheets","Print key formulas"];
+TL.ai[2]="Coming soon";TL.live[2]="Coming soon";
+GROUPS.splice(2,0,["plus","Plus tools","Plan, analyse and revise smarter",["planner","weak","formula"]]);
+ROUTES.planner=function(){pagePlanner()};ROUTES.weak=function(){pageWeak()};ROUTES.formula=function(){pageFormula()};
+FAQ[2]=["What do I get with Compass Plus?","For ₹49 a month or ₹399 a year you get the Study Planner, the weak-chapter report, printable formula sheets, mentor requests and priority help. The AI Doubt Solver and Live Classes are coming soon."];
+
+/* chapter tags + a second Maths test */
+var QCH=["Real Numbers","Polynomials","Quadratic Equations","Arithmetic Progressions","Introduction to Trigonometry","Probability"];
+TESTS["Maths|1"].mcq.forEach(function(q,i){q.ch=QCH[i]});
+TESTS["Maths|2"]={title:"Maths Predictable Set 2",mins:30,
+ mcq:[{ch:"Real Numbers",q:"The LCM of 12 and 15 is",o:["30","60","45","90"],a:1,s:"12 = 2² × 3 and 15 = 3 × 5, so LCM = 2² × 3 × 5 = 60."},
+  {ch:"Polynomials",q:"If one zero of x² − 5x + 6 is 2, the other zero is",o:["1","3","−3","6"],a:1,s:"The sum of the zeroes is 5, so the other zero is 5 − 2 = 3."},
+  {ch:"Pair of Linear Equations in Two Variables",q:"If x + y = 5 and x − y = 1, then x equals",o:["2","3","4","1"],a:1,s:"Adding the equations gives 2x = 6, so x = 3."},
+  {ch:"Quadratic Equations",q:"The roots of x² − 9 = 0 are",o:["3 only","3 and −3","9 and −9","0 and 9"],a:1,s:"x² = 9, so x = 3 or x = −3."},
+  {ch:"Arithmetic Progressions",q:"The common difference of the AP 10, 7, 4, … is",o:["3","−3","7","−7"],a:1,s:"d = 7 − 10 = −3."},
+  {ch:"Introduction to Trigonometry",q:"The value of sin 30° is",o:["1/2","√3/2","1","0"],a:0,s:"sin 30° = 1/2."},
+  {ch:"Coordinate Geometry",q:"The distance between the points (0, 0) and (3, 4) is",o:["5","7","12","1"],a:0,s:"Distance = √(3² + 4²) = √25 = 5."},
+  {ch:"Probability",q:"A die is thrown once. The probability of getting a number greater than 4 is",o:["1/6","1/3","1/2","2/3"],a:1,s:"The favourable outcomes are 5 and 6, so the probability is 2/6 = 1/3."}],
+ sub:[{q:"Find the area of a sector of angle 60° of a circle of radius 6 cm. (Use π = 22/7)",m:3,sol:"Area of a sector = (θ/360°) × πr². Here θ = 60° and r = 6, so area = (60/360) × (22/7) × 6 × 6 = (1/6) × (22/7) × 36 = 132/7 cm², which is about 18.86 cm²."},
+  {q:"The product of two consecutive positive integers is 306. Find the integers.",m:3,sol:"Let the integers be x and x + 1. Then x(x + 1) = 306, so x² + x − 306 = 0. D = 1 + 1224 = 1225 and √D = 35, so x = (−1 + 35)/2 = 17 (the negative root is rejected). The integers are 17 and 18, and 17 × 18 = 306."}]};
+
+/* record per-chapter results for the weak-chapter report */
+var _sb3=submitTest;submitTest=function(){var T=TQ;_sb3();U.cs=U.cs||{};T.mcq.forEach(function(q,i){if(!q.ch)return;var c=document.querySelector('input[name="m'+i+'"]:checked'),r=c&&+c.value===q.a?1:0,s=U.cs[q.ch]||[0,0];U.cs[q.ch]=[s[0]+r,s[1]+1]});save()};
+function pageWeak(){if(!U.plus)return pageUpgrade();var cs=U.cs||{},rows=Object.keys(cs).filter(function(k){return cs[k][1]>0}).map(function(k){return{c:k,r:cs[k][0],t:cs[k][1],p:Math.round(cs[k][0]/cs[k][1]*100)}}).sort(function(a,b){return a.p-b.p||b.t-a.t});
+ page(bar("Weak Chapters")+'<div class="pg"><h2>Your weak chapters</h2><p class="s">Based on the MCQs you answered in tests. The chapters with the lowest score come first.</p>'
+ +(rows.length?rows.map(function(x,i){return'<div class="item rv" style="--d:'+i*50+'ms"><div style="flex:1"><b>'+esc(x.c)+'</b><small>'+x.r+' of '+x.t+' correct</small><div class="heat" style="margin-top:6px"><i style="--w:'+x.p+'%"></i></div></div><span class="tag '+(x.p<50?'High':x.p<75?'Medium':'Low')+'">'+x.p+'%</span></div>'}).join("")+'<p class="s">Tip: revise the red chapters first, then try the flashcards.</p>':'<div class="panel"><p class="empty">Take a test to see which chapters need more work.</p></div>')+'</div>')}
+
+/* printable formula sheets */
+function pageFormula(sub){if(!U.plus)return pageUpgrade();sub=sub||"Maths";
+ page(bar("Formula Sheets")+'<div class="pg"><h2>Formula sheets</h2><p class="s noprint">Key formulas and facts on one page. Tap Print to save it as a PDF or print it.</p><div class="chips noprint">'+Object.keys(CARDS).map(function(k){return'<button class="chip" data-fs="'+esc(k)+'" aria-pressed="'+(k===sub)+'">'+esc(k)+'</button>'}).join("")+'</div><button class="btn noprint" data-print="1">Print or save as PDF</button><div class="panel"><h3 class="sh" style="margin-top:0">'+esc(sub)+'</h3>'+CARDS[sub].map(function(c){return'<div class="tk"><div><b>'+esc(c[0])+'</b></div><div style="text-align:right;max-width:55%">'+esc(c[1])+'</div></div>'}).join("")+'</div></div>')}
+
+/* study planner */
+function pagePlanner(){if(!U.plus)return pageUpgrade();var T0=new Date().setHours(0,0,0,0),X=U.examDate?new Date(U.examDate+"T00:00:00").getTime():0;
+ if(!X||X<=T0){page(bar("Study Planner")+'<div class="pg"><h2>Study planner</h2><div class="panel"><p class="s">Tell us when your board exams start and we will plan every day until then.</p><input type="date" id="pxd" class="fld"><div class="msg" id="pxm"></div><button class="btn" id="pxs">Make my plan</button></div></div>');return}
+ if(!U.plan||U.plan.x!==U.examDate){U.plan={s:T0,x:U.examDate};save()}
+ var S=U.plan.s,total=Math.max(1,Math.ceil((X-S)/864e5)),ls=[chaps("Maths").map(function(c){return"Maths: "+c}),chaps("Science").map(function(c){return"Science: "+c}),chaps("Social Science").map(function(c){return"SST: "+c})],seq=[],m=Math.max(ls[0].length,ls[1].length,ls[2].length);
+ for(var i=0;i<m;i++)ls.forEach(function(a){if(a[i])seq.push(a[i])});
+ var rv=Math.min(7,Math.floor(total/4)),sd=Math.max(total-rv,1),idx=Math.floor((T0-S)/864e5),from=Math.max(0,idx-3),to=Math.min(total-1,idx+13),rows="";U.pd=U.pd||{};
+ for(var k=from;k<=to;k++){var a=Math.floor(k*seq.length/sd),b=Math.floor((k+1)*seq.length/sd),tasks=k<sd?(b>a?seq.slice(a,b):["Revise earlier chapters and do 10 flashcards"]):["Full revision: take a test and fix your weak chapters"],t=S+k*864e5,key=day(t);
+  rows+='<div class="item rv'+(k===idx?' today':'')+'" style="--d:'+(k-from)*40+'ms"><div style="flex:1"><b>'+new Date(t).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})+(k===idx?' · Today':'')+'</b><small>'+esc(tasks.join(" · "))+'</small></div><button class="dk" data-pd="'+key+'" aria-pressed="'+!!U.pd[key]+'" aria-label="Mark this day done"></button></div>'}
+ page(bar("Study Planner")+'<div class="pg"><h2>Your study plan</h2><p class="s">'+Math.max(0,Math.ceil((X-T0)/864e5))+' days to your board exams. Tick each day when you finish. <button class="lnk" data-xc2="1">Change exam date</button></p>'+rows+'</div>')}
+
+/* priority help and mentor requests reach us by email */
+function mailTo(sub,body){if(!SUPPORT.email)return;location.href="mailto:"+SUPPORT.email+"?subject="+encodeURIComponent(sub)+"&body="+encodeURIComponent(body)}
+var _tk=sendTicket;sendTicket=function(){var m=$("tkM").value.trim(),t=$("tkT").value,b=(U.tickets||[])[0],bid=b&&b.id;_tk();var a=(U.tickets||[])[0];if(a&&a.id!==bid)mailTo((U.plus?"[PLUS] ":"")+t+" ("+a.id+")",m+"\n\nUsername: "+U.username)};
+var _rm=reqMentor;reqMentor=function(){var s=$("mnS")&&$("mnS").value,t=$("mnT")&&$("mnT").value.trim(),w=$("mnW")&&$("mnW").value,f=(U.mentor||[])[0];_rm();var n=(U.mentor||[])[0];if(n&&n!==f)mailTo("[PLUS] Mentor request: "+s,"Subject: "+s+"\nPreferred time: "+w+"\nWhat I need help with: "+t+"\n\nUsername: "+U.username)};
+
+/* honest "coming soon" for features that are not built yet on the live site */
+function comingSoon(t){page(bar(t)+'<div class="pg"><div class="panel fcdone"><span class="big">⏳</span><b>Coming soon</b><p class="s" style="margin:6px 0 0">We are still building this for Plus members. It will appear here when it is ready.</p></div></div>')}
+var _ai=pageAI;pageAI=function(){if(!U.plus)return pageUpgrade();if(window.REALMODE||!SM){comingSoon("AI Doubt Solver");return}_ai()};ROUTES.ai=pageAI;
+var _lv=pageLive;pageLive=function(){if(!U.plus)return pageUpgrade();if(window.REALMODE){comingSoon("Live Classes");return}_lv()};ROUTES.live=pageLive;
+
+function pageUpgrade(){expire();
+ var f=[["🗓","Study Planner","A day-by-day plan until your board exams",1],["📉","Weak-chapter report","See which chapters need more work",1],["🖨","Printable formula sheets","Key formulas and facts on one page",1],["🎓","Personal Mentor","Send a request and we reply by email",1],["⭐","Priority help","Your messages are marked Plus and answered first",1],["🤖","AI Doubt Solver","Step-by-step help with any doubt",0],["🎥","Live Classes","Live revision and doubt sessions",0]];
+ page(bar("Compass Plus")+'<div class="pg">'+(U.plus?'<div class="ok-box">You are on Compass Plus ('+esc(planName())+')'+(U.plusEnd?', valid till '+fmt(U.plusEnd):'')+'. You can renew or switch below.</div>':'')
+ +'<div class="plus rv"><h2>Compass Plus</h2><p class="fine" style="margin:4px 0 16px">Everything you need to reach the top</p><div class="plans">'+Object.keys(PLANS).map(function(k){var x=PLANS[k];return'<button class="plan" data-plan="'+k+'" aria-pressed="'+(k===SEL)+'">'+(k==="yearly"?'<span class="best">Best value</span>':'')+'<span>'+x.n+'</span><b>₹'+x.p+'</b><small>per '+x.per+'</small><em>'+(k==="yearly"?"Just ₹"+Math.round(x.p/12)+" a month · "+x.note:x.note)+'</em></button>'}).join("")+'</div>'
+ +'<ul class="feat">'+f.map(function(x){return'<li><i>'+x[0]+'</i><div><b>'+x[1]+(x[3]?'':'<span class="soonb">Coming soon</span>')+'</b><small>'+x[2]+'</small></div></li>'}).join("")+'</ul><button class="btn" id="up">'+upLabel()+'</button><p class="fine">'+(window.REALMODE?'Pay by UPI. Your plan starts after we confirm your payment.':'Demo payment: nothing is charged.')+'</p></div></div>')}
+
+document.addEventListener("click",function(e){var el;
+ if(el=e.target.closest("[data-pd]")){U.pd=U.pd||{};var k=el.dataset.pd;U.pd[k]=!U.pd[k];save();el.setAttribute("aria-pressed",!!U.pd[k]);return}
+ if(el=e.target.closest("[data-fs]")){pageFormula(el.dataset.fs);return}
+ if(e.target.closest("[data-print]")){window.print();return}
+ if(e.target.closest("[data-xc2]")){U.examDate="";save();pagePlanner();return}
+ if(e.target.closest("#pxs")){var v=$("pxd").value;if(!v||new Date(v+"T00:00:00").getTime()<=new Date().setHours(0,0,0,0)){$("pxm").textContent="Pick a date in the future.";return}U.examDate=v;save();pagePlanner()}});
 if(U&&U.done)toHome();else if(U&&U.via)viewProfile();else viewLogin();
 
 render();

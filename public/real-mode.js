@@ -96,7 +96,7 @@ async function syncNow() {
   try {
     await api("/profile", { method: "POST", body: JSON.stringify({
       name: u.name, username: u.username, dob: u.dob, year: u.year, subs: u.subs, theme: u.theme, photo: u.photo,
-      examDate: u.examDate, streak: u.streak, best: u.best, last: u.last, hist: u.hist, fc: u.fc,
+      examDate: u.examDate, streak: u.streak, best: u.best, last: u.last, hist: u.hist, fc: u.fc, pd: u.pd, cs: u.cs, plan: u.plan,
     }) });
   } catch (e) {
     if (e.status === 409) { alert("That username is already taken. Please choose another."); u.done = false; W.viewProfile(); }
