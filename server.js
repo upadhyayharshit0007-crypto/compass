@@ -96,6 +96,16 @@ function cleanProfile(b) {
     });
   }
   o.fc = fc;
+  const pd = {};
+  if (b.pd && typeof b.pd === "object") Object.keys(b.pd).slice(0, 400).forEach((k) => { if (/^\d{4}-\d{1,2}-\d{1,2}$/.test(k)) pd[k] = !!b.pd[k]; });
+  o.pd = pd;
+  const cs = {};
+  if (b.cs && typeof b.cs === "object") Object.keys(b.cs).slice(0, 80).forEach((k) => {
+    const v = b.cs[k];
+    if (k.length <= 50 && Array.isArray(v)) cs[k.replace(/[.\/\[\]*`~]/g, "")] = [Math.max(0, parseInt(v[0]) || 0), Math.max(0, parseInt(v[1]) || 0)];
+  });
+  o.cs = cs;
+  o.plan = b.plan && /^\d{4}-\d\d-\d\d$/.test(b.plan.x || "") ? { s: Math.max(0, +b.plan.s || 0), x: b.plan.x } : null;
   return o;
 }
 
